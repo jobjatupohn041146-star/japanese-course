@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คอร์สภาษาญี่ปุ่นเริ่มต้น</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging teacher; calm space, playful in small touches
+   IDEA: a Japanese practice notebook beside a teacher who shows the mouth and the pitch line
+   PICTURE: Fuji-and-waves scene on the home page; mouth diagrams and pitch dot-lines in each lesson
+   COLOUR and TYPE: indigo ai-iro dominant, pale sakura support, vermilion accent (high pitch = vermilion, low = indigo); Zen Maru Gothic + IBM Plex Sans Thai
+   LAYOUT: slim top bar, sticky lesson sidebar on desktop / tab row on phone, one lesson at a time up to 1180px */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf8,#10131f);--card:light-dark(#ffffff,#181d2d);--soft:light-dark(#fbeef0,#22283c);--ink:light-dark(#1b1e2b,#eef0f7);--mute:light-dark(#646a7d,#a5abc0);--line:light-dark(#e7e4ea,#2c3350);
+--ai:light-dark(#23366b,#8fa6ea);--aiBg:#1f2f5e;--red:light-dark(#d9412f,#ff7563);--redSoft:light-dark(#fde3df,#3a2228);--ok:light-dark(#1d7a4f,#5fd39a);
+--skin:light-dark(#f8e1d2,#3b2f30);--lip:light-dark(#d9786f,#c0675f);--mouth:light-dark(#5a1f26,#2a0c10);
+--shadow:light-dark(0 1px 2px #23366b14,0 1px 2px #0006),light-dark(0 8px 24px -12px #23366b33,0 8px 24px -12px #0008)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.jp{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif}
+a{color:inherit}
+/* top bar */
+.bar{background:var(--aiBg);color:#fff;position:relative;overflow:hidden}
+.bar::after{content:"";position:absolute;inset:0;opacity:.09;background:radial-gradient(circle at 50% 100%,transparent 9px,#fff 10px,transparent 11px,transparent 15px,#fff 16px,transparent 17px) 0 0/36px 18px;pointer-events:none}
+.barin{max-width:1180px;margin:auto;padding:14px max(3vw,16px);display:flex;gap:10px 22px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:relative;z-index:1}
+.brand{display:flex;gap:12px;align-items:center;text-decoration:none;font-weight:700;font-size:18px}
+.seal{width:40px;height:40px;border-radius:12px;background:#d9412f;display:grid;place-items:center;font-size:22px;color:#fff;box-shadow:inset 0 -3px 0 #0002}
+.tools{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14px;color:#ffffffd9}
+.tools label{display:flex;gap:8px;align-items:center}
+input[type=range]{accent-color:#ff9a8c;width:110px}
+.prog{width:120px;height:8px;border-radius:9px;background:#ffffff2a;overflow:hidden}.prog i{display:block;height:100%;background:#ff9a8c;border-radius:9px;transition:width .5s}
+/* shell */
+.shell{max-width:1180px;margin:auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:0 max(3vw,16px)}
+nav{position:sticky;top:0;align-self:start;padding:24px 0;display:flex;flex-direction:column;gap:2px;max-height:100vh;overflow:auto}
+nav a{display:flex;gap:10px;align-items:center;text-decoration:none;padding:8px 10px;border-radius:12px;min-height:44px;color:var(--mute);font-size:15px}
+nav a .ic{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--soft);color:var(--ai);font-size:16px}
+nav a:hover{background:var(--card);color:var(--ink)}
+nav a.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+nav a.on .ic{background:var(--red);color:#fff}
+nav a.done .ic::after{content:"";position:absolute}
+nav a .ck{margin-left:auto;color:var(--ok);font-size:13px;visibility:hidden}nav a.done .ck{visibility:visible}
+main{padding:clamp(24px,3.5vw,44px) 0 72px}
+.warn{background:var(--redSoft);border-radius:14px;padding:12px 16px;margin:0 0 20px;font-size:15px;display:none}.warn.show{display:block}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+h3{font-size:22px;margin:40px 0 6px;line-height:1.25}
+h3+p{margin-top:2px}
+.kick{display:inline-flex;gap:8px;align-items:center;color:var(--red);font-weight:600;font-size:14px;margin-bottom:6px}
+.goal{color:var(--mute);margin:0 0 24px;max-width:66ch;font-size:17px}
+p,li{max-width:70ch}
+.note{background:var(--soft);border-radius:16px;padding:14px 18px;margin:18px 0;max-width:760px}
+.note b{color:var(--red)}
+button,select{font:inherit;color:inherit}
+.btn{min-height:46px;padding:9px 20px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-weight:500}
+.btn:hover{border-color:var(--ai)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff;font-weight:600;box-shadow:0 6px 16px -8px var(--red)}
+.btn.main:hover{filter:brightness(1.06)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.seg{display:inline-flex;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:3px;flex-wrap:wrap;gap:2px}
+.seg button{border:0;background:none;padding:6px 14px;min-height:40px;border-radius:11px;cursor:pointer;color:var(--mute)}
+.seg button.on{background:var(--ai);color:var(--bg);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.pl{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:var(--red);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 10px -5px var(--red);transition:transform .15s}
+.pl:hover{transform:scale(1.07)}
+.pl svg{width:16px;height:16px;fill:currentColor;margin-left:2px}
+/* pitch */
+.pitch{display:block;overflow:visible}
+.pitch .ln{fill:none;stroke:var(--ai);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.pitch .h{fill:var(--red)}.pitch .l{fill:var(--ai)}.pitch .pt{fill:var(--card);stroke:var(--mute);stroke-width:2}
+.pitch text{font-family:"Zen Maru Gothic",sans-serif;font-size:17px;fill:var(--ink);text-anchor:middle}
+.pitch text.pt{fill:var(--mute)}
+.pitch .band{fill:var(--soft)}
+.ptag{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--ai);font-weight:600;white-space:nowrap}
+/* phrase cards */
+.list{display:grid;gap:10px;max-width:820px}
+.ph{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:14px 18px;background:var(--card);border-radius:18px;box-shadow:var(--shadow)}
+.ph .pl{grid-row:span 3}
+.ph .j{font-size:24px;line-height:1.3;font-weight:700}
+.ph .t{color:var(--red);font-weight:600}
+.ph .m{color:var(--mute);font-size:15px}
+.ph .pv{grid-row:1/span 3;grid-column:3}
+/* chips */
+.chip{display:inline-flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:999px;padding:5px 16px 5px 5px;background:var(--card);cursor:pointer;min-height:46px;text-align:left}
+.chip:hover{border-color:var(--red)}
+.chip .pl{width:34px;height:34px;box-shadow:none}.chip .pl svg{width:12px;height:12px}
+.chip .jp{font-size:19px;font-weight:700}.chip small{color:var(--mute);font-size:14px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;max-width:900px}
+.pair{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.pair .h{font-size:14px;color:var(--mute);margin-bottom:8px}
+.pair .w{display:flex;gap:8px;flex-wrap:wrap}
+/* mouth */
+.mouths{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:900px}
+.mcard{background:var(--card);border-radius:20px;padding:12px 12px 14px;box-shadow:var(--shadow);text-align:center;cursor:pointer;border:2px solid transparent;transition:border-color .2s}
+.mcard:hover,.mcard.on{border-color:var(--red)}
+.mcard .k{font-size:40px;font-weight:900;line-height:1.1;color:var(--ai)}
+.mcard .t{font-weight:600;color:var(--red)}
+.mcard p{font-size:13.5px;color:var(--mute);margin:6px 0 0;line-height:1.5}
+.mouth{width:100%;height:auto;display:block}
+.mouth .lip{fill:var(--lip)}.mouth .in{fill:var(--mouth)}.mouth .teeth{fill:#fff}.mouth .tg{fill:#d65a5a}.mouth .face{fill:var(--skin)}
+.mouth .mg{transform-origin:0 0;transform-box:view-box}
+.talk .mg{animation:talk .55s ease-out}
+@keyframes talk{0%{transform:scale(.9,.2)}55%{transform:scale(1.03,1.06)}100%{transform:scale(1,1)}}
+.sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;max-width:900px}
+.side{background:var(--card);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow)}
+.side svg{width:100%;height:auto;display:block;margin:4px 0 8px}
+.side b{font-size:18px}
+.sv .skull{fill:none;stroke:var(--mute);stroke-width:2.5;stroke-linecap:round}
+.sv .tong{fill:#e07b7b;stroke:#c45c5c;stroke-width:1.5}
+.sv .th{fill:#fff;stroke:var(--mute);stroke-width:1.5}
+.sv .lp{fill:var(--lip)}
+.sv .air{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:5 5;stroke-linecap:round}
+.sv .hit{fill:var(--red)}
+.sv text{font-size:12px;fill:var(--mute);font-family:"IBM Plex Sans Thai",sans-serif}
+.sv .air.anim{animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-20}}
+/* kana lesson layout */
+.kwrap{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(var(--c,5),minmax(0,1fr));gap:7px;max-width:600px}
+.grid3{--c:3;max-width:380px}
+.cell{aspect-ratio:1/1;border:0;border-radius:14px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:transform .15s,background .2s}
+.cell::before{content:"";position:absolute;inset:16%;border:1px dashed var(--line);border-radius:4px;pointer-events:none}
+.cell:hover{transform:translateY(-2px)}
+.cell.blank{visibility:hidden}
+.cell .k{font-size:clamp(24px,4.4vw,38px);line-height:1;font-weight:700;position:relative}
+.cell .r{font-size:12.5px;color:var(--mute);margin-top:5px;position:relative}
+.cell.sel{background:var(--red);color:#fff}.cell.sel .r{color:#ffffffd0}.cell.sel::before{border-color:#ffffff55}
+.teacher{position:sticky;top:16px;background:var(--card);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+.teacher .big{display:flex;gap:14px;align-items:center}
+.teacher .bk{font-size:64px;line-height:1;font-weight:900;color:var(--red)}
+.teacher .bt{font-size:20px;font-weight:700}.teacher .br{color:var(--mute)}
+.teacher .tip{font-size:14.5px;margin:8px 0 0;color:var(--ink)}
+.teacher .lab{font-size:12.5px;color:var(--mute);margin-top:10px}
+/* home */
+.hero{border-radius:28px;overflow:hidden;background:var(--aiBg);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:stretch;margin-bottom:28px;box-shadow:var(--shadow)}
+.hero .tx{padding:clamp(24px,4vw,48px)}
+.hero h2{color:#fff}
+.hero p{color:#ffffffcc;font-size:17px}
+.hero svg{width:100%;height:100%;min-height:260px;display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--card);border-radius:20px;padding:16px 18px;position:relative;box-shadow:var(--shadow);transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card .gl{font-size:34px;font-weight:900;color:var(--ai);line-height:1.1}
+.card .n{font-size:13px;color:var(--mute)}
+.card b{font-size:17px}
+.card span{font-size:14px;color:var(--mute)}
+.card.done .gl{color:var(--ok)}
+.card.done::after{content:"✓ เรียนแล้ว";position:absolute;top:16px;right:16px;font-size:12px;color:var(--ok);font-weight:600}
+table{border-collapse:separate;border-spacing:0;width:100%;max-width:820px;background:var(--card);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th{font-size:13.5px;color:var(--mute);font-weight:600;background:var(--soft)}
+td .jp,td.jp{font-size:19px;font-weight:700}
+/* quiz */
+.qbox{background:var(--card);border-radius:24px;padding:clamp(18px,3vw,32px);max-width:640px;text-align:center;box-shadow:var(--shadow)}
+.qk{font-size:clamp(72px,13vw,120px);line-height:1.1;margin:6px 0 16px;min-height:1.1em;font-weight:900;color:var(--ai)}
+.qk .pitch{margin:auto}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{min-height:60px;font-size:20px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;padding:8px}
+.opts button:hover{border-color:var(--ai)}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.wrong{background:var(--red);border-color:var(--red);color:#fff}
+.opts button.right .pitch *,.opts button.wrong .pitch *{stroke:#fff}.opts button.right .pitch text,.opts button.wrong .pitch text{fill:#fff;stroke:none}
+.score{display:flex;justify-content:center;gap:22px;color:var(--mute);margin-top:16px;font-size:15px}
+.score b{color:var(--ink);font-size:18px}
+.numout{font-size:clamp(28px,5vw,44px);margin:8px 0 2px;font-weight:700;color:var(--ai)}
+input[type=number],select.btn{font:inherit;font-size:18px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);min-height:48px}
+input[type=number]{width:180px}
+.finish{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;max-width:900px}
+.type{background:var(--card);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow)}
+.type b{display:block;font-size:17px}.type small{color:var(--mute);display:block;margin-bottom:8px}
+.type .ex{display:flex;flex-direction:column;gap:10px}
+.type button{border:0;background:var(--bg);border-radius:14px;padding:8px 10px;cursor:pointer;display:flex;gap:10px;align-items:center;text-align:left;min-height:44px}
+.type button:hover{outline:2px solid var(--red)}
+.type button span{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.shell{grid-template-columns:1fr}nav{position:static;flex-direction:row;overflow-x:auto;padding:12px 0 0;max-height:none;margin:0 calc(-1*max(3vw,16px));padding-inline:max(3vw,16px)}nav a{flex:none}nav a .ck{display:none}.kwrap{grid-template-columns:1fr}.teacher{top:6px;z-index:5;order:-1}.teacher .big{gap:10px}.teacher .bk{font-size:46px}.teacher .mw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;align-items:center}.teacher .mw .lab{display:none}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero svg{min-height:200px;max-height:240px}.mouths{grid-template-columns:repeat(3,minmax(0,1fr))}.ph{grid-template-columns:46px minmax(0,1fr)}.ph .pv{grid-row:auto;grid-column:2}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(7em + 14px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.mouths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="bar"><div class="barin">
+  <a class="brand" href="#home"><span class="seal jp">日</span>ภาษาญี่ปุ่นเริ่มต้น</a>
+  <div class="tools">
+    <label>ความเร็วเสียง <input type="range" id="rate" min="0.5" max="1.1" step="0.1" value="0.8"></label>
+    <label>เรียนแล้ว <span class="prog"><i id="progbar" style="width:0"></i></span> <span id="progtxt">0/10</span></label>
+  </div>
+</div></div>
+<div class="shell">
+  <nav id="nav"></nav>
+  <main>
+    <div class="warn" id="warn">อุปกรณ์นี้ยังไม่มีเสียงภาษาญี่ปุ่น เพิ่มได้ที่การตั้งค่าเครื่อง → ภาษา/การพูด (Text-to-speech) → เพิ่มเสียง Japanese แล้วเปิดหน้านี้ใหม่ (Chrome, Edge และ Safari บน iPhone/Mac มักมีให้อยู่แล้ว)</div>
+    <div id="view"></div>
+  </main>
+</div>
+<script>
+{
+const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- speech ---------- */
+let jaVoice=null;
+const pickVoice=()=>{try{const v=speechSynthesis.getVoices();jaVoice=v.find(x=>/^ja/i.test(x.lang))||null;document.getElementById('warn').classList.toggle('show',v.length>0&&!jaVoice)}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){document.getElementById('warn').classList.add('show')}
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=+document.getElementById('rate').value;speechSynthesis.speak(u)}catch(e){document.getElementById('warn').classList.add('show')}};
+
+/* ---------- kana data ---------- */
+const parse=rows=>rows.map(r=>r.split('|').map(c=>c==='-'?null:(([k,r,t])=>({k,r,t}))(c.split(' '))));
+const BASIC=parse(["あ a อะ|い i อิ|う u อุ|え e เอะ|お o โอะ","か ka คะ|き ki คิ|く ku คุ|け ke เคะ|こ ko โคะ","さ sa ซะ|し shi ชิ|す su สึ|せ se เซะ|そ so โซะ","た ta ทะ|ち chi จิ|つ tsu ทสึ|て te เทะ|と to โทะ","な na นะ|に ni นิ|ぬ nu นุ|ね ne เนะ|の no โนะ","は ha ฮะ|ひ hi ฮิ|ふ fu ฟุ|へ he เฮะ|ほ ho โฮะ","ま ma มะ|み mi มิ|む mu มุ|め me เมะ|も mo โมะ","や ya ยะ|-|ゆ yu ยุ|-|よ yo โยะ","ら ra ระ|り ri ริ|る ru รุ|れ re เระ|ろ ro โระ","わ wa วะ|-|-|-|を wo โอะ","ん n อึน|-|-|-|-"]);
+const DAKU=parse(["が ga กะ|ぎ gi กิ|ぐ gu กุ|げ ge เกะ|ご go โกะ","ざ za ซะ|じ ji จิ|ず zu ซุ|ぜ ze เซะ|ぞ zo โซะ","だ da ดะ|ぢ ji จิ|づ zu ซุ|で de เดะ|ど do โดะ","ば ba บะ|び bi บิ|ぶ bu บุ|べ be เบะ|ぼ bo โบะ","ぱ pa ปะ|ぴ pi ปิ|ぷ pu ปุ|ぺ pe เปะ|ぽ po โปะ"]);
+const YOON=parse(["きゃ kya เคียะ|きゅ kyu คิว|きょ kyo เคียว","しゃ sha ชะ|しゅ shu ชุ|しょ sho โชะ","ちゃ cha จะ|ちゅ chu จุ|ちょ cho โจะ","にゃ nya เนียะ|にゅ nyu นิว|にょ nyo เนียว","ひゃ hya เฮียะ|ひゅ hyu ฮิว|ひょ hyo เฮียว","みゃ mya เมียะ|みゅ myu มิว|みょ myo เมียว","りゃ rya เรียะ|りゅ ryu ริว|りょ ryo เรียว","ぎゃ gya เกียะ|ぎゅ gyu กิว|ぎょ gyo เกียว","じゃ ja จะ|じゅ ju จุ|じょ jo โจะ","びゃ bya เบียะ|びゅ byu บิว|びょ byo เบียว","ぴゃ pya เปียะ|ぴゅ pyu ปิว|ぴょ pyo เปียว"]);
+const kata=s=>s.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60));
+
+/* ---------- mouth (front view) ---------- */
+const VOW={a:{w:60,h:42,r:0,k:'あ',t:'อะ',d:'อ้าปากกว้างแนวตั้ง ราวสองนิ้วมือ ลิ้นวางต่ำและผ่อนคลาย'},
+ i:{w:80,h:12,r:0,k:'い',t:'อิ',d:'ยิ้มกว้าง มุมปากดึงไปด้านข้าง ฟันบนล่างเกือบชิดกัน'},
+ u:{w:42,h:14,r:1,k:'う',t:'อุ',d:'ปากเกือบเหยียด ไม่ห่อกลมยื่นแบบ "อุ" ไทย เสียงอยู่ระหว่าง อุ กับ อึ'},
+ e:{w:70,h:26,r:0,k:'え',t:'เอะ',d:'เปิดปากระดับกลาง มุมปากเหยียดออกเล็กน้อย'},
+ o:{w:42,h:36,r:1,k:'お',t:'โอะ',d:'ห่อปากเป็นวงรีพอประมาณ ไม่ยื่นปากมาก'},
+ n:{w:40,h:4,r:0,k:'ん',t:'อึน',d:'ปากปิดหรือเปิดเล็กน้อย ลมออกทางจมูก'}};
+const shape=(w,h,r)=>r?`<ellipse cx="0" cy="0" rx="${w/2}" ry="${h/2}"/>`:`<path d="M${-w/2} 0Q${-w*0.2} ${-h*0.62} 0 ${-h/2}Q${w*0.2} ${-h*0.62} ${w/2} 0Q${w*0.18} ${h*0.66} 0 ${h/2}Q${-w*0.18} ${h*0.66} ${-w/2} 0Z"/>`;
+let mid=0;
+function mouth(v){const m=VOW[v]||VOW.a,id='mc'+(mid++),th=v==='u'||v==='o'||v==='n'?0:Math.min(9,m.h*.32);
+  return `<svg class="mouth" viewBox="-70 -48 140 96" aria-hidden="true"><rect class="face" x="-70" y="-48" width="140" height="96" rx="20"/>
+  <g class="mg"><g class="lip">${shape(m.w+16,m.h+15,m.r)}</g><clipPath id="${id}"><g>${shape(m.w,m.h,m.r)}</g></clipPath>
+  <g class="in">${shape(m.w,m.h,m.r)}</g><g clip-path="url(#${id})">${th?`<rect class="teeth" x="${-m.w/2}" y="${-m.h/2}" width="${m.w}" height="${th}"/>`:''}${v==='a'||v==='e'?`<ellipse class="tg" cx="0" cy="${m.h/2}" rx="${m.w*.33}" ry="${m.h*.28}"/>`:''}</g></g></svg>`}
+
+/* ---------- side view (tongue) ---------- */
+const SIDE={
+ tsu:{t:'つ · ทสึ',d:'แตะปลายลิ้นที่ปุ่มเหงือกหลังฟันบน (แบบ ท) แล้วปล่อยลมออกเป็นเสียง ส ในจังหวะเดียว',tong:'M48 54C58 44 80 52 110 60C150 68 178 82 184 120L70 120C62 104 52 80 48 54Z',hit:[48,52],air:'M40 66 L8 66'},
+ fu:{t:'ふ · ฟุ',d:'ริมฝีปากเข้ามาใกล้กันแต่ไม่แตะฟัน เป่าลมเบา ๆ ผ่านช่องแคบ ไม่ใช่ f ที่กัดริมฝีปาก',tong:'M54 84C66 72 100 62 140 68C170 74 184 92 186 120L70 120C62 110 56 96 54 84Z',lips:1,air:'M30 68 L2 68'},
+ ra:{t:'ら · ระ',d:'ปลายลิ้นดีดแตะปุ่มเหงือกเบา ๆ ครั้งเดียว ไม่รัวลิ้นแบบ ร และไม่แนบค้างแบบ ล',tong:'M50 60C56 50 72 58 106 64C150 70 178 84 184 120L70 120C62 104 54 82 50 60Z',hit:[50,54],flick:1},
+ n:{t:'ん · อึน',d:'โคนลิ้นยกขึ้นแตะเพดานอ่อน (ท้ายคำ) ลมออกทางจมูก เสียงจะเปลี่ยนเป็น ม/ง/น ตามตัวถัดไป',tong:'M56 84C72 74 110 60 150 46C168 42 182 60 186 120L70 120C62 110 58 96 56 84Z',hit:[160,44],nose:1}};
+function sideView(k){const s=SIDE[k];return `<svg class="sv" viewBox="0 0 200 130" aria-hidden="true">
+ <path class="skull" d="M44 50C60 40 84 34 110 32C140 30 166 36 186 54"/><path class="skull" d="M186 54L194 72"/>
+ ${s.nose?`<path class="air anim" d="M170 40 C150 24 110 20 70 22"/><text x="4" y="14">ลมออกจมูก</text>`:''}
+ <rect class="th" x="38" y="50" width="8" height="14" rx="2"/><rect class="th" x="40" y="78" width="8" height="12" rx="2"/>
+ <path class="lp" d="${s.lips?'M14 46C26 44 34 48 36 58C34 64 24 66 14 64Z':'M12 44C26 42 34 46 36 60C32 64 22 64 12 62Z'}"/>
+ <path class="lp" d="${s.lips?'M14 72C24 70 34 72 36 76C34 88 24 94 14 92Z':'M12 76C24 74 36 76 38 82C34 94 24 98 12 96Z'}"/>
+ <path class="tong" d="${s.tong}"/>
+ ${s.hit?`<circle class="hit" cx="${s.hit[0]}" cy="${s.hit[1]}" r="5"/>`:''}
+ ${s.air?`<path class="air anim" d="${s.air}"/>`:''}
+ ${s.flick?`<path class="air" d="M62 72 Q52 56 58 46" /><text x="4" y="122">ดีดครั้งเดียว</text>`:''}
+ <text x="150" y="28">เพดาน</text><text x="130" y="112" style="fill:#fff">ลิ้น</text></svg>`}
+
+/* ---------- pitch ---------- */
+const mora=s=>{const o=[];for(const ch of s.replace(/\s/g,'')){if(/[ゃゅょャュョぁぃぅぇぉァィゥェォ]/.test(ch)&&o.length)o[o.length-1]+=ch;else o.push(ch)}return o};
+function pitch(kana,pat,big){const m=mora(kana),[a,b]=pat.split('|'),all=a+(b||''),W=big?44:32,Y1=big?10:8,Y2=big?36:28,TY=big?66:52;
+  if(m.length!==a.length)return '';const pts=[...all].map((c,i)=>[i*W+W/2,c==='H'?Y1:Y2]);
+  return `<svg class="pitch" width="${all.length*W}" height="${TY+6}" viewBox="0 0 ${all.length*W} ${TY+6}" aria-label="ระดับเสียง ${pat}">
+  <polyline class="ln" points="${pts.map(p=>p.join(',')).join(' ')}"/>
+  ${pts.map((p,i)=>`<circle class="${i>=a.length?'pt':all[i]==='H'?'h':'l'}" cx="${p[0]}" cy="${p[1]}" r="${big?7:5.5}"/>`).join('')}
+  ${m.map((x,i)=>`<text x="${i*W+W/2}" y="${TY}">${esc(x)}</text>`).join('')}${b?`<text class="pt" x="${a.length*W+W/2}" y="${TY}">が</text>`:''}</svg>`}
+const ptype=p=>{const a=p.split('|')[0];if(a[0]==='H')return'หัวสูง';if(p.includes('|'))return'ท้ายสูง';if(a.lastIndexOf('H')===a.length-1)return'ราบ';return'กลางสูง'};
+
+/* ---------- phrase helpers ---------- */
+const ph=(j,t,m,s,p,pk)=>({j,t,m,s:s||j,p,pk});
+const phrases=a=>`<div class="list">${a.map(x=>`<div class="ph"><button class="pl" data-say="${esc(x.s)}" aria-label="ฟังเสียง">${PLAY}</button><div class="j jp">${esc(x.j)}</div><div class="t">${esc(x.t)}</div><div class="m">${esc(x.m)}</div>${x.p?`<div class="pv">${pitch(x.pk||x.j,x.p)}</div>`:''}</div>`).join('')}</div>`;
+const chip=(j,t,s)=>`<button class="chip" data-say="${esc(s||j)}"><span class="pl">${PLAY}</span><span class="jp">${esc(j)}</span><small>${esc(t)}</small></button>`;
+const pairs=a=>`<div class="pairs">${a.map(p=>`<div class="pair"><div class="h">${esc(p.h)}</div><div class="w">${p.w.map(x=>chip(...x)).join('')}</div></div>`).join('')}</div>`;
+
+/* pitch word bank */
+const PW=[
+ {k:'ねこ',s:'猫',m:'แมว',p:'HL'},{k:'てんき',s:'天気',m:'อากาศ',p:'HLL'},{k:'いのち',s:'命',m:'ชีวิต',p:'HLL'},{k:'テレビ',s:'テレビ',m:'โทรทัศน์',p:'HLL'},{k:'コーヒー',s:'コーヒー',m:'กาแฟ',p:'HLLL'},
+ {k:'さくら',s:'桜',m:'ซากุระ',p:'LHH'},{k:'さかな',s:'魚',m:'ปลา',p:'LHH'},{k:'ともだち',s:'友達',m:'เพื่อน',p:'LHHH'},{k:'にほんご',s:'日本語',m:'ภาษาญี่ปุ่น',p:'LHHH'},{k:'パソコン',s:'パソコン',m:'คอมพิวเตอร์',p:'LHHH'},
+ {k:'たまご',s:'卵',m:'ไข่',p:'LHL'},{k:'あなた',s:'あなた',m:'คุณ',p:'LHL'},{k:'おかし',s:'お菓子',m:'ขนม',p:'LHL'},{k:'ありがとう',s:'ありがとう',m:'ขอบคุณ',p:'LHHLL'},{k:'すみません',s:'すみません',m:'ขอโทษ',p:'LHHHL'},
+ {k:'いぬ',s:'犬が',m:'สุนัข (+が)',p:'LH|L'},{k:'はな',s:'花が',m:'ดอกไม้ (+が)',p:'LH|L'},{k:'やすみ',s:'休みが',m:'วันหยุด (+が)',p:'LHH|L'}];
+
+/* ---------- lessons ---------- */
+const L=[
+{id:'sounds',g:'口',title:'เสียงและรูปปาก',sub:'สระ 5 เสียง ลิ้น ริมฝีปาก',goal:'ดูรูปปากและตำแหน่งลิ้น แล้วออกเสียงตามทีละเสียง กดการ์ดเพื่อฟังพร้อมดูปากขยับ',body:()=>`
+<h3>รูปปากสระ 5 เสียง</h3><p>ภาษาญี่ปุ่นมีสระแค่ 5 เสียงและ<b>ไม่มีวรรณยุกต์</b> ทุกพยางค์ยาวเท่ากันเหมือนจังหวะเคาะ</p>
+<div class="mouths">${'aiueo'.split('').map(v=>`<div class="mcard" data-say="${VOW[v].k}" data-mouth tabindex="0" role="button"><div class="k jp">${VOW[v].k}</div>${mouth(v)}<div class="t">${VOW[v].t} · ${v}</div><p>${VOW[v].d}</p></div>`).join('')}</div>
+<div class="row">${chip('あいうえお','ฟังต่อกันทั้ง 5 เสียง','あ、い、う、え、お')}</div>
+<h3>เสียงที่ต้องใช้ลิ้นและริมฝีปากต่างจากภาษาไทย</h3><p>จุดสีแดงคือตำแหน่งที่ลิ้นแตะ เส้นประคือทางลม</p>
+<div class="sides">${['tsu','fu','ra','n'].map(k=>`<div class="side"><b class="jp">${SIDE[k].t}</b>${sideView(k)}<div style="font-size:14.5px">${SIDE[k].d}</div><div class="row" style="margin-bottom:0">${{tsu:chip('つくえ','โต๊ะ'),fu:chip('ふじさん','ภูเขาฟูจิ','富士山'),ra:chip('ありがとう','ขอบคุณ'),n:chip('ほん','หนังสือ','本')}[k]}</div></div>`).join('')}</div>
+<h3>เสียงสั้น–เสียงยาว เปลี่ยนความหมาย</h3><p>สระยาวคือการลากเสียง 2 จังหวะ ถ้าออกสั้นผิด ความหมายเปลี่ยนทันที</p>
+${pairs([{h:'ป้า/น้า ↔ ยาย',w:[['おばさん','โอะบะซัง'],['おばあさん','โอะบาซัง']]},{h:'ลุง ↔ ปู่/ตา',w:[['おじさん','โอะจิซัง'],['おじいさん','โอะจีซัง']]},{h:'หิมะ ↔ ความกล้าหาญ',w:[['ゆき','ยุกิ','雪'],['ゆうき','ยูกิ','勇気']]}])}
+<h3>ตัว っ เล็ก = หยุดกัก 1 จังหวะ</h3>
+${pairs([{h:'มา ↔ แสตมป์',w:[['きて','คิเตะ','来て'],['きって','คิตเตะ','切手']]},{h:'เนิน ↔ นักเขียน',w:[['さか','ซะกะ','坂'],['さっか','ซักกะ','作家']]}])}
+<h3>ん เปลี่ยนเสียงตามตัวถัดไป</h3>
+${pairs([{h:'ก่อน ม/บ/ป → "ม"',w:[['さんぽ','ซัมโปะ · เดินเล่น']]},{h:'ก่อน ค/ก → "ง"',w:[['ぎんこう','กิงโค · ธนาคาร']]},{h:'ก่อน ท/ด/น → "น"',w:[['ほんだ','ฮนดะ · ฮอนด้า','本田']]}])}
+<h3>สระ い/う ที่แทบไม่ออกเสียง</h3><p>สระ i, u ที่อยู่ระหว่างพยัญชนะไม่ก้อง (k s t h) หรือท้ายประโยค มักเบาจนแทบหาย จึงได้ยิน です เป็น "เดส"</p>
+<div class="row">${chip('です','เดส')}${chip('すき','สึกิ · ชอบ','好き')}${chip('ひと','ฮิโตะ · คน','人')}${chip('ました','มะชิตะ')}</div>`},
+
+{id:'pitch',g:'高',title:'เสียงสูง–ต่ำ',sub:'pitch accent',goal:'ภาษาญี่ปุ่นไม่มีวรรณยุกต์ แต่แต่ละพยางค์มีระดับสูงหรือต่ำ ดูเส้นกราฟแล้วฟังตาม',body:()=>`
+<div class="note" style="display:flex;gap:18px;flex-wrap:wrap;align-items:center">${pitch('ありがとう','LHHLL',true)}<div><b>วิธีอ่านกราฟ:</b> จุด<span style="color:var(--red);font-weight:700">สีแดง</span> = เสียงสูง · จุด<span style="color:var(--ai);font-weight:700">สีน้ำเงิน</span> = เสียงต่ำ · จุดกลวง = คำช่วย が ที่ตามหลัง<br>กฎสำคัญ: พยางค์ที่ 1 กับ 2 ต้อง<b>ต่างระดับกันเสมอ</b> และเมื่อเสียงลงแล้วจะไม่ขึ้นอีกในคำเดียวกัน</div></div>
+<h3>คู่คำที่ต่างกันแค่เสียงสูง–ต่ำ</h3>
+<div class="pairs">${[['はし','HL','箸','ตะเกียบ','LH|L','橋が','สะพาน'],['あめ','HL','雨','ฝน','LH','飴','ลูกอม'],['はな','LH|L','花が','ดอกไม้ (+が)','LH|H','鼻が','จมูก (+が)']].map(([k,p1,s1,m1,p2,s2,m2])=>`<div class="pair"><div class="h">เขียนเหมือนกัน: <span class="jp">${k}</span></div><div class="row" style="margin:0;gap:18px">
+<button class="chip" data-say="${s1}" style="padding-right:14px"><span class="pl">${PLAY}</span>${pitch(k,p1)}<small>${m1}</small></button>
+<button class="chip" data-say="${s2}" style="padding-right:14px"><span class="pl">${PLAY}</span>${pitch(k,p2)}<small>${m2}</small></button></div></div>`).join('')}</div>
+<h3>รูปแบบเสียง 4 แบบ</h3><p>กดคำในแต่ละกลุ่มเพื่อฟัง สังเกตตำแหน่งที่เสียง "ตก"</p>
+<div class="types">${[['หัวสูง','頭高 · สูงแค่พยางค์แรก แล้วตก'],['ราบ','平板 · ต่ำแล้วขึ้น ค้างสูงไปจนจบ'],['กลางสูง','中高 · ขึ้นแล้วตกกลางคำ'],['ท้ายสูง','尾高 · สูงถึงท้ายคำ แล้วตกที่คำช่วย']].map(([n,d])=>`<div class="type"><b>${n}</b><small>${d}</small><div class="ex">${PW.filter(w=>ptype(w.p)===n).map(w=>`<button data-say="${esc(w.s)}">${pitch(w.k,w.p)}<span>${esc(w.m)}</span></button>`).join('')}</div></div>`).join('')}</div>
+<div class="note"><b>เคล็ดลับสำหรับคนไทย:</b> อย่าใส่วรรณยุกต์ไทยลงไป เช่น ありがとう ไม่ใช่ "อะริ-กา-โต้" ให้คิดเป็นเพียง "ระดับ" สูงหรือต่ำแบบเรียบ ๆ เหมือนร้องโน้ตสองตัว ช่วงเริ่มต้นออกเสียงผิดระดับคนญี่ปุ่นยังเข้าใจ แต่ฟังให้คุ้นตั้งแต่วันแรกจะทำให้สำเนียงเป็นธรรมชาติ</div>
+<p>ฝึกฟังได้ที่บท <a href="#quiz">แบบฝึกหัด</a> โหมด "ฟังเสียงสูง–ต่ำ"</p>`},
+
+{id:'hiragana',g:'あ',title:'ฮิรางานะ',sub:'ตัวอักษรพื้นฐาน 46 ตัว',goal:'กดตัวอักษรเพื่อฟังเสียง ดูรูปปาก และคำแนะนำการออกเสียงทางขวา',body:()=>kanaLesson(false)},
+{id:'katakana',g:'ア',title:'คาตาคานะ',sub:'ตัวอักษรสำหรับคำต่างประเทศ',goal:'ใช้กับคำทับศัพท์ ชื่อต่างชาติ และชื่อแบรนด์ กดตัวอักษรเพื่อฟังและดูรูปปาก',body:()=>kanaLesson(true)},
+
+{id:'greetings',g:'挨',title:'คำทักทาย',sub:'ประโยคที่ใช้ทุกวัน',goal:'พูดทักทาย ขอบคุณ และขอโทษได้อย่างสุภาพ กราฟด้านขวาคือระดับเสียงสูง–ต่ำ',body:()=>`
+${phrases([ph('おはようございます','โอะฮาโย โกะไซมัส','อรุณสวัสดิ์ (สุภาพ) · กับเพื่อนใช้ おはよう'),ph('こんにちは','คนนิจิวะ','สวัสดี (กลางวัน) · は ตัวท้ายอ่านว่า "วะ"',0,'LHHHH'),ph('こんばんは','คมบังวะ','สวัสดีตอนเย็น',0,'LHHHH'),ph('おやすみなさい','โอะยะสุมินะไซ','ราตรีสวัสดิ์'),ph('ありがとうございます','อะริงาโต โกะไซมัส','ขอบคุณมาก (สุภาพ)'),ph('ありがとう','อะริงาโต','ขอบคุณ (กันเอง)',0,'LHHLL'),ph('すみません','สุมิมะเซ็ง','ขอโทษ / ขอโทษนะครับค่ะ (เรียกพนักงานได้)',0,'LHHHL'),ph('ごめんなさい','โกะเมนนะไซ','ขอโทษ (เมื่อทำผิด)'),ph('はい','ไฮ','ใช่ / ครับ ค่ะ',0,'HL'),ph('いいえ','อีเอะ','ไม่ใช่',0,'HLL'),ph('おげんきですか','โอะเก็งกิ เดสก๊ะ','สบายดีไหม','お元気ですか'),ph('いただきます','อิตะดะกิมัส','พูดก่อนกินอาหาร'),ph('ごちそうさまでした','โกะจิโซซะมะ เดะชิตะ','พูดหลังกินเสร็จ ขอบคุณสำหรับอาหาร'),ph('さようなら','ซาโยนาระ','ลาก่อน (เมื่อจะไม่เจอกันนาน) · กับเพื่อนใช้ じゃあね',0,'LHHHL')])}
+<div class="note"><b>เคล็ดลับ:</b> ภาษาไทยลงท้าย "ครับ/ค่ะ" แต่ภาษาญี่ปุ่นแสดงความสุภาพด้วยรูป です/ます และคำว่า ございます จึงไม่ต้องหาคำแปลของ "ครับ/ค่ะ"</div>`},
+
+{id:'intro',g:'私',title:'แนะนำตัว',sub:'じこしょうかい',goal:'แนะนำชื่อ สัญชาติ และอาชีพของตัวเองได้',body:()=>`
+<p>พูดตามลำดับนี้ได้ทันที เปลี่ยนชื่อเป็นชื่อของคุณได้ (ชื่อคนไทยเขียนด้วยคาตาคานะ)</p>
+${phrases([ph('はじめまして','ฮะจิเมะมะชิเตะ','ยินดีที่ได้รู้จัก (พูดครั้งแรกที่เจอกัน)',0,'LHHHLL'),ph('わたしは ソムチャイ です','วะตะชิ วะ ซมไช เดส','ฉันชื่อสมชาย · は เป็นคำช่วยอ่านว่า "วะ"'),ph('タイじん です','ไทจิน เดส','เป็นคนไทย','タイ人です'),ph('バンコク から きました','บังโคะคุ คะระ คิมะชิตะ','มาจากกรุงเทพฯ'),ph('かいしゃいん です','ไคชะอิง เดส','เป็นพนักงานบริษัท','会社員です'),ph('がくせい です','กะคุเซ เดส','เป็นนักเรียน/นักศึกษา','学生です'),ph('しゅみは りょうりです','ชุมิ วะ เรียวริ เดส','งานอดิเรกคือการทำอาหาร','趣味は料理です'),ph('どうぞ よろしく おねがいします','โดโซ โยะโระชิคุ โอะเนะไงชิมัส','ฝากเนื้อฝากตัวด้วย (ปิดท้ายการแนะนำตัว)')])}
+<h3>ถามอีกฝ่าย</h3>
+${phrases([ph('おなまえは?','โอะนะมะเอะ วะ','ชื่ออะไรครับ/คะ','お名前は?'),ph('おくには どちらですか','โอะคุนิ วะ โดจิระ เดสก๊ะ','มาจากประเทศอะไร','お国はどちらですか')])}
+<div class="note"><b>มารยาท:</b> ไม่ใช้ さん ต่อท้ายชื่อตัวเอง แต่ใช้กับชื่อคนอื่นเสมอ เช่น たなかさん (คุณทานากะ)</div>`},
+
+{id:'numbers',g:'数',title:'ตัวเลข',sub:'นับเลข 0 – 99,999',goal:'นับเลขและอ่านราคาได้ ลองพิมพ์ตัวเลขด้านล่างเพื่อฟังการอ่าน',body:()=>`
+<div class="qbox" style="text-align:left;max-width:560px"><div class="row" style="margin-top:0"><input type="number" id="numin" min="0" max="99999" value="350" aria-label="ตัวเลข"><button class="btn main" id="numplay">${PLAY.replace('<svg','<svg width="14" height="14" fill="currentColor"')} ฟังเสียง</button></div>
+<div class="numout jp" id="numk"></div><div style="color:var(--red);font-weight:600" id="numt"></div></div>
+<h3>1 – 10</h3>
+<table class="stack"><thead><tr><th>เลข</th><th>ญี่ปุ่น</th><th>คำอ่าน</th><th>ฟัง</th></tr></thead><tbody>
+${[[0,'ゼロ / れい','เซะโระ / เร'],[1,'いち','อิจิ'],[2,'に','นิ'],[3,'さん','ซัง'],[4,'よん / し','ยน / ชิ'],[5,'ご','โกะ'],[6,'ろく','โระคุ'],[7,'なな / しち','นะนะ / ชิจิ'],[8,'はち','ฮะจิ'],[9,'きゅう / く','คีว / คุ'],[10,'じゅう','จู']].map(([n,k,t])=>`<tr><td><b>${n}</b></td><td class="jp">${k}</td><td>${t}</td><td><button class="pl" style="width:40px;height:40px" data-say="${esc(k.replace(' / ','、'))}" aria-label="ฟัง">${PLAY}</button></td></tr>`).join('')}
+</tbody></table>
+<div class="note">4, 7, 9 มีสองแบบ ในการนับทั่วไปนิยม <b>よん・なな・きゅう</b> เพราะ し (4) พ้องเสียงกับคำว่า "ตาย"</div>
+<h3>หลักสิบ ร้อย พัน หมื่น</h3>
+<p>ญี่ปุ่นนับเป็นหลักหมื่น (まん) เหมือนภาษาไทยมีคำว่า "หมื่น" — 11 = 10+1 = じゅういち, 20 = 2×10 = にじゅう</p>
+<div class="row">${chip('じゅういち','11')}${chip('にじゅう','20')}${chip('ひゃく','100')}${chip('せん','1,000')}${chip('いちまん','10,000')}</div>
+<h3>เสียงที่เปลี่ยน (ต้องจำ)</h3>
+<div class="row">${chip('さんびゃく','300')}${chip('ろっぴゃく','600')}${chip('はっぴゃく','800')}${chip('さんぜん','3,000')}${chip('はっせん','8,000')}</div>
+<h3>ใช้จริง</h3>
+${phrases([ph('いくらですか','อิคุระ เดสก๊ะ','ราคาเท่าไร'),ph('せんごひゃくえん です','เซ็งโกะฮยะคุ เอ็ง เดส','1,500 เยน','千五百円です')])}`},
+
+{id:'grammar',g:'文',title:'ประโยคพื้นฐาน',sub:'A は B です',goal:'สร้างประโยคบอกเล่า คำถาม และปฏิเสธด้วย です',body:()=>`
+<p>โครงสร้างหลักคือ <b>ประธาน → กรรม → กริยา</b> กริยาอยู่ท้ายประโยคเสมอ และใช้ "คำช่วย" ตัวเล็ก ๆ บอกหน้าที่ของคำ</p>
+<table class="stack"><thead><tr><th>รูป</th><th>โครงสร้าง</th><th>ความหมาย</th></tr></thead><tbody>
+<tr><td>บอกเล่า</td><td class="jp">A は B です</td><td>A คือ/เป็น B</td></tr>
+<tr><td>คำถาม</td><td class="jp">A は B ですか</td><td>A เป็น B ใช่ไหม (เติม か = ไหม)</td></tr>
+<tr><td>ปฏิเสธ</td><td class="jp">A は B じゃありません</td><td>A ไม่ใช่ B</td></tr>
+<tr><td>ของ</td><td class="jp">A の B</td><td>B ของ A (ลำดับกลับกับภาษาไทย)</td></tr>
+<tr><td>ด้วย</td><td class="jp">A も B です</td><td>A ก็เป็น B เหมือนกัน</td></tr>
+</tbody></table>
+<h3>ตัวอย่าง</h3>
+${phrases([ph('わたしは がくせいです','วะตะชิ วะ กะคุเซ เดส','ฉันเป็นนักเรียน'),ph('がくせいですか','กะคุเซ เดสก๊ะ','เป็นนักเรียนใช่ไหม · ท้าย か ให้เสียงขึ้นเล็กน้อย'),ph('いいえ、がくせいじゃありません','อีเอะ กะคุเซ จะ อะริมะเซ็ง','ไม่ครับ ไม่ใช่นักเรียน'),ph('わたしも タイじんです','วะตะชิ โมะ ไทจิน เดส','ฉันก็เป็นคนไทยเหมือนกัน','わたしもタイ人です'),ph('わたしの ほんです','วะตะชิ โนะ ฮง เดส','หนังสือของฉัน','わたしの本です')])}
+<h3>これ・それ・あれ (นี่ · นั่น · โน่น)</h3>
+<div class="row">${chip('これ','โคะเระ · นี่ (ใกล้ผู้พูด)')}${chip('それ','โซะเระ · นั่น (ใกล้ผู้ฟัง)')}${chip('あれ','อะเระ · โน่น (ไกลทั้งคู่)')}${chip('どれ','โดะเระ · อันไหน')}</div>
+${phrases([ph('これは なんですか','โคะเระ วะ นัน เดสก๊ะ','นี่คืออะไร','これは何ですか'),ph('それは ペンです','โซะเระ วะ เปง เดส','นั่นคือปากกา'),ph('あれは わたしの かばんです','อะเระ วะ วะตะชิ โนะ คะบัง เดส','โน่นคือกระเป๋าของฉัน')])}`},
+
+{id:'verbs',g:'動',title:'คำกริยา ます',sub:'กิน ดื่ม ไป มา',goal:'ผันกริยารูปสุภาพ ます ได้ 5 แบบ และใช้คำช่วย を・に・で',body:()=>`
+<p>เลือกคำกริยาแล้วกดฟังแต่ละรูป ทุกคำผันด้วยหลักเดียวกัน: <b>เปลี่ยนแค่ท้ายคำ</b></p>
+<div class="row"><select id="vsel" class="btn" aria-label="เลือกคำกริยา">${VERBS.map((v,i)=>`<option value="${i}">${v.k}ます — ${v.m}</option>`).join('')}</select></div>
+<table class="stack" id="vtab"></table>
+<h3>คำช่วยที่ใช้กับกริยา</h3>
+<table class="stack"><thead><tr><th>คำช่วย</th><th>หน้าที่</th><th>ตัวอย่าง</th></tr></thead><tbody>
+<tr><td class="jp">を</td><td>บอกกรรม (อ่านว่า "โอะ")</td><td>${chip('ごはんを たべます','กินข้าว')}</td></tr>
+<tr><td class="jp">に / へ</td><td>ไปยังสถานที่ / เวลา</td><td>${chip('がっこうに いきます','ไปโรงเรียน','学校に行きます')}</td></tr>
+<tr><td class="jp">で</td><td>สถานที่ที่ทำกิจกรรม</td><td>${chip('いえで ねます','นอนที่บ้าน','家で寝ます')}</td></tr>
+</tbody></table>
+<h3>ตัวอย่างประโยค</h3>
+${phrases([ph('にほんごを べんきょうします','นิฮงโกะ โอะ เบงเคียว ชิมัส','เรียนภาษาญี่ปุ่น','日本語を勉強します'),ph('あした がっこうに いきます','อะชิตะ กักโค นิ อิคิมัส','พรุ่งนี้จะไปโรงเรียน','明日学校に行きます'),ph('きのう えいがを みました','คิโน เองะ โอะ มิมะชิตะ','เมื่อวานดูหนัง','昨日映画を見ました'),ph('レストランで コーヒーを のみます','เรสุโตะรัง เดะ โคฮี โอะ โนะมิมัส','ดื่มกาแฟที่ร้านอาหาร'),ph('いっしょに たべましょう','อิชโชะ นิ ทะเบะมะโช','กินด้วยกันเถอะ','一緒に食べましょう')])}
+<div class="note"><b>สังเกต:</b> ภาษาญี่ปุ่นมักละประธานเมื่อรู้กันอยู่แล้ว "たべます" คำเดียวก็แปลว่า "(ฉัน) จะกิน" ได้</div>`},
+
+{id:'quiz',g:'試',title:'แบบฝึกหัด',sub:'อ่าน · ฟัง · สูง–ต่ำ',goal:'ฝึกจนตอบถูกต่อเนื่อง 10 ข้อ แล้วค่อยเปลี่ยนโหมด กดปุ่ม 1–4 บนคีย์บอร์ดเพื่อตอบได้',body:()=>`
+<div class="row"><div class="seg" id="qmode"><button data-v="read" class="on">ดูตัว → เลือกเสียง</button><button data-v="listen">ฟัง → เลือกตัว</button><button data-v="pitch">ฟังเสียงสูง–ต่ำ</button></div></div>
+<div class="row" id="qopt2"><div class="seg" id="qset"><button data-v="h" class="on">ฮิรางานะ</button><button data-v="k">คาตาคานะ</button><button data-v="hk">ทั้งสอง</button></div>
+<label class="row" style="margin:0"><input type="checkbox" id="qdaku" style="width:20px;height:20px;accent-color:var(--red)"> รวม が ぱ</label></div>
+<div class="qbox"><div id="qhint" style="color:var(--mute)"></div><div class="qk jp" id="qk"></div><div class="opts" id="qopts"></div>
+<div class="row" style="justify-content:center"><button class="btn" id="qagain">ฟังอีกครั้ง</button><button class="btn main" id="qnext">ข้อถัดไป</button></div>
+<div class="score"><span>ถูก <b id="qok">0</b></span><span>ผิด <b id="qbad">0</b></span><span>ต่อเนื่อง <b id="qstreak">0</b></span></div></div>
+<h3>ตัวที่ตอบผิดบ่อย</h3><div class="row" id="qmiss"><span style="color:var(--mute)">ยังไม่มี ตอบผิดเมื่อไรจะขึ้นที่นี่ให้กดทบทวน</span></div>`}
+];
+
+const VERBS=[{k:'たべ',t:'ทะเบะ',m:'กิน',d:'食べ'},{k:'のみ',t:'โนะมิ',m:'ดื่ม',d:'飲み'},{k:'いき',t:'อิคิ',m:'ไป',d:'行き'},{k:'き',t:'คิ',m:'มา',d:'来'},{k:'み',t:'มิ',m:'ดู',d:'見'},{k:'きき',t:'คิคิ',m:'ฟัง',d:'聞き'},{k:'かい',t:'คะอิ',m:'ซื้อ',d:'買い'},{k:'ね',t:'เนะ',m:'นอน',d:'寝'},{k:'おき',t:'โอะคิ',m:'ตื่น',d:'起き'},{k:'べんきょうし',t:'เบงเคียว ชิ',m:'เรียน',d:'勉強し'}];
+const FORMS=[['ます','มัส','ทำ / จะทำ'],['ません','มะเซ็ง','ไม่ทำ'],['ました','มะชิตะ','ทำแล้ว (อดีต)'],['ませんでした','มะเซ็ง เดะชิตะ','ไม่ได้ทำ (อดีต)'],['ましょう','มะโช','ทำกันเถอะ (ชวน)']];
+
+/* ---------- teacher tips ---------- */
+function tipFor(x){const r=x.r,k=x.k;
+  if(r==='n')return{v:'n',side:'n',tip:'เสียงขึ้นจมูก ไม่มีสระ เปลี่ยนเป็น ม/ง/น ตามตัวถัดไป และนับเป็น 1 จังหวะเต็ม'};
+  const v=r.slice(-1),c=r.slice(0,-1);
+  const T={shi:'"ชิ" แบบเบา ลิ้นไม่แตะเพดาน ไม่ใช่ "ซิ"',chi:'"จิ" แบบไม่ก้อง ปลายลิ้นแตะแล้วปล่อยลม',tsu:'แตะปลายลิ้นหลังฟันบนแบบ ท แล้วปล่อยลม ส → ทสึ',fu:'ริมฝีปากเข้าใกล้กัน ไม่แตะฟัน เป่าลมเบา ๆ',
+    wo:'อ่านเหมือน お ใช้เป็นคำช่วยบอกกรรมเท่านั้น',ji:'"จิ" แบบก้อง สั่นที่คอเบา ๆ',zu:'เสียง z ก้อง ไม่ใช่ ซ ไทย',ha:k==='は'||k==='ハ'?'ปกติอ่าน "ฮะ" แต่เมื่อเป็นคำช่วยหลังคำนามอ่านว่า "วะ"':'',he:k==='へ'?'เมื่อเป็นคำช่วยบอกทิศทาง อ่านว่า "เอะ"':''};
+  let tip=T[r]||'';let side=r==='tsu'?'tsu':r==='fu'?'fu':c.startsWith('r')?'ra':'';
+  if(!tip&&c.startsWith('r'))tip='ลิ้นดีดเบา ๆ ครั้งเดียว อยู่ระหว่าง ร กับ ล';
+  if(!tip&&/^(z|g|d|b)/.test(c))tip='เสียงก้อง สั่นที่ลำคอ ต่างจากตัวที่ไม่มี ゛';
+  if(!tip&&c.startsWith('p'))tip='เสียง ป ชัด ๆ เติม ゜ (มารุ) ที่แถว は';
+  if(!tip&&c.length>1&&c.endsWith('y'))tip='ตัวเล็ก ゃゅょ รวมกับตัวหน้าเป็น 1 จังหวะ';
+  if(!tip)tip=`รูปปากตามสระ ${VOW[v].k} (${VOW[v].t})`;
+  return{v,side,tip}}
+function teacherHTML(x,cv){const t=tipFor(x);return `<div class="big"><div class="bk jp">${esc(cv(x.k))}</div><div><div class="bt">${esc(x.t)}</div><div class="br">${esc(x.r)}</div></div><button class="pl" data-say="${esc(cv(x.k))}" style="margin-left:auto" aria-label="ฟังอีกครั้ง">${PLAY}</button></div>
+ <div class="mw"><div class="lab">รูปปาก (สระ ${VOW[t.v].k})</div><div class="talk">${mouth(t.v)}</div>${t.side?`<div class="lab">ตำแหน่งลิ้น</div>${sideView(t.side)}`:''}</div><p class="tip">${esc(t.tip)}</p>`}
+
+let kanaCv=s=>s;
+function kanaLesson(isK){
+  const cv=isK?kata:s=>s;kanaCv=cv;const show=lsGet('show')||'th';
+  const grid=(rows,c,set)=>`<div class="grid ${c===3?'grid3':''}">${rows.flat().map((x,i)=>x?`<button class="cell" data-say="${esc(cv(x.k))}" data-set="${set}" data-i="${i}" data-r="${esc(x.r)}" data-t="${esc(x.t)}"><span class="k jp">${esc(cv(x.k))}</span><span class="r">${esc(show==='th'?x.t:show==='ro'?x.r:' ')}</span></button>`:'<span class="cell blank"></span>').join('')}</div>`;
+  const words=isK?[ph('コーヒー','โคฮี','กาแฟ · ー คือขีดลากเสียงยาว',0,'HLLL'),ph('テレビ','เทะเระบิ','โทรทัศน์',0,'HLL'),ph('パソコン','พะโซะคน','คอมพิวเตอร์',0,'LHHH'),ph('コンビニ','คมบินิ','ร้านสะดวกซื้อ'),ph('スマホ','สุมะโฮะ','สมาร์ตโฟน'),ph('タイ','ไท','ประเทศไทย',0,'HL'),ph('バンコク','บังโคะคุ','กรุงเทพฯ')]
+                 :[ph('ねこ','เนะโคะ','แมว','猫','HL'),ph('いぬ','อินุ','สุนัข','犬','LH'),ph('さくら','ซะคุระ','ซากุระ','桜','LHH'),ph('さかな','ซะคะนะ','ปลา','魚','LHH'),ph('たまご','ทะมะโกะ','ไข่','卵','LHL'),ph('ともだち','โทะโมะดะจิ','เพื่อน','友達','LHHH'),ph('ありがとう','อะริงาโต','ขอบคุณ (กันเอง)',0,'LHHLL')];
+  const first=BASIC[0][0];
+  return `<div class="kwrap"><div>
+<div class="row" style="margin-top:0"><span style="color:var(--mute)">ใต้ตัวอักษร:</span><div class="seg" id="showseg"><button data-v="th" class="${show==='th'?'on':''}">คำอ่านไทย</button><button data-v="ro" class="${show==='ro'?'on':''}">โรมันจิ</button><button data-v="no" class="${show==='no'?'on':''}">ซ่อน (ทดสอบตัวเอง)</button></div></div>
+${grid(BASIC,5,'b')}
+<div class="note">${isK?'<b>ตัวที่สับสนง่าย:</b> <span class="jp">シ</span> (ชิ) กับ <span class="jp">ツ</span> (ทสึ) · <span class="jp">ソ</span> (โซะ) กับ <span class="jp">ン</span> (อึน) — ขีดของ シ/ン ลากจากล่างขึ้นบน ส่วน ツ/ソ ลากจากบนลงล่าง':'<b>ตัวที่สับสนง่าย:</b> <span class="jp">ぬ・め</span> · <span class="jp">ね・れ・わ</span> · <span class="jp">る・ろ</span> · <span class="jp">さ・ち</span> · <span class="jp">は・ほ</span> ให้ดูหางและขีดด้านบน'}</div>
+<h3>เสียงขุ่น ゛ และ ゜</h3><p>เติม ゛ ให้เสียงก้อง เช่น ${cv('か')} → ${cv('が')} · เติม ゜ ที่แถว ${cv('は')} ให้เป็นเสียง ป</p>
+${grid(DAKU,5,'d')}
+<h3>เสียงควบ (ตัวเล็ก ${cv('ゃ・ゅ・ょ')})</h3><p>ตัวเล็กรวมกับตัวหน้าเป็นพยางค์เดียว เช่น ${cv('き')} + ${cv('ゃ')} = ${cv('きゃ')}</p>
+${grid(YOON,3,'y')}
+<h3>คำศัพท์ฝึกอ่าน</h3>${phrases(words)}
+<div class="note"><b>วิธีจำ:</b> วันละ 2 แถว (10 ตัว) เขียนตามพร้อมออกเสียง แล้วไปทดสอบที่บท "แบบฝึกหัด" วันละ 5 นาที</div>
+</div><aside class="teacher" id="teacher">${teacherHTML(first,cv)}</aside></div>`;
+}
+
+/* ---------- storage ---------- */
+function lsGet(k){try{return localStorage.getItem('jpc-'+k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem('jpc-'+k,v)}catch(e){}}
+const done=new Set((lsGet('done')||'').split(',').filter(Boolean));
+const saveDone=()=>lsSet('done',[...done].join(','));
+
+/* ---------- home ---------- */
+function heroArt(){let waves='';for(let r=0;r<4;r++)for(let c=-1;c<12;c++){const x=c*48+(r%2?24:0),y=228+r*18;waves+=`<g transform="translate(${x} ${y})"><circle r="24" fill="#1a2851"/><circle r="24" fill="none" stroke="#ffffff38" stroke-width="2"/><circle r="16" fill="none" stroke="#ffffff30" stroke-width="2"/><circle r="8" fill="none" stroke="#ffffff28" stroke-width="2"/></g>`}
+ return `<svg viewBox="0 0 520 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <rect width="520" height="300" fill="#26397a"/><circle cx="360" cy="100" r="58" fill="#d9412f"/>
+ <g fill="#fbeef0" opacity=".9"><circle cx="90" cy="60" r="3"/><circle cx="140" cy="40" r="2"/><circle cx="470" cy="50" r="2.5"/><circle cx="60" cy="120" r="2"/></g>
+ <path d="M120 240 L250 112 Q262 100 274 112 L420 240Z" fill="#30478f"/><path d="M120 240 L250 112 Q262 100 274 112 L420 240Z" fill="url(#sh)"/>
+ <path d="M215 147 L250 112 Q262 100 274 112 L310 147 L292 140 L280 152 L262 138 L246 154 L234 142Z" fill="#fbfaf8"/>
+ <path d="M-10 240 L80 170 L150 240Z" fill="#22336c"/><path d="M380 240 L470 180 L540 240Z" fill="#22336c"/>
+ <defs><linearGradient id="sh" x1="0" x2="1"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+ <g>${waves}</g>
+ </svg>`}
+function home(){const next=L.find(l=>!done.has(l.id))||L[0];
+  return `<div class="hero"><div class="tx"><div class="kick" style="color:#ffb3a8">คอร์สสำหรับผู้เริ่มต้นจากศูนย์</div><h2>เรียนภาษาญี่ปุ่น ฟังเสียง ดูรูปปาก รู้เสียงสูง–ต่ำ</h2>
+<p>10 บทเรียน ตั้งแต่ออกเสียงสระ ตัวอักษร ไปจนพูดประโยคง่าย ๆ ได้ ทุกคำกดฟังได้ ปรับความเร็วเสียงที่แถบด้านบน</p>
+<div class="row"><a class="btn main" href="#${next.id}">${done.size?'เรียนต่อ: ':'เริ่มบทที่ 1: '}${next.title} →</a><button class="btn" data-say="にほんご、がんばりましょう" style="background:#ffffff1a;border-color:#ffffff40;color:#fff">ฟัง "สู้ ๆ นะ"</button></div></div>${heroArt()}</div>
+<div class="cards">${L.map((l,i)=>`<a class="card ${done.has(l.id)?'done':''}" href="#${l.id}"><div class="gl jp">${l.g}</div><div class="n">บทที่ ${i+1}</div><b>${l.title}</b><span>${l.sub}</span></a>`).join('')}</div>
+<h3>แผนการเรียน 4 สัปดาห์ (วันละ 20–30 นาที)</h3>
+<table class="stack"><thead><tr><th>สัปดาห์</th><th>บทเรียน</th><th>เป้าหมาย</th></tr></thead><tbody>
+<tr><td><b>1</b></td><td>บทที่ 1–3</td><td>ออกเสียงถูก เข้าใจสูง–ต่ำ อ่านฮิรางานะครบ 46 ตัว</td></tr>
+<tr><td><b>2</b></td><td>บทที่ 3–4</td><td>เสียงขุ่น เสียงควบ และคาตาคานะ</td></tr>
+<tr><td><b>3</b></td><td>บทที่ 5–7</td><td>ทักทาย แนะนำตัว นับเลขและถามราคา</td></tr>
+<tr><td><b>4</b></td><td>บทที่ 8–10</td><td>สร้างประโยค です/ます และทบทวนด้วยแบบฝึกหัดทุกวัน</td></tr></tbody></table>`}
+
+/* ---------- render ---------- */
+const nav=document.getElementById('nav'),view=document.getElementById('view');
+function renderNav(cur){
+  nav.innerHTML=`<a href="#home" class="${cur==='home'?'on':''}"><span class="ic jp">⌂</span>หน้าแรก</a>`+L.map((l,i)=>`<a href="#${l.id}" class="${cur===l.id?'on':''} ${done.has(l.id)?'done':''}"><span class="ic jp">${l.g}</span>${i+1}. ${l.title}<span class="ck">✓</span></a>`).join('');
+  document.getElementById('progbar').style.width=(done.size/L.length*100)+'%';document.getElementById('progtxt').textContent=done.size+'/'+L.length;
+  const on=nav.querySelector('.on');if(on&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=on.offsetLeft-20;
+}
+function show(){
+  const id=(location.hash||'#home').slice(1),l=L.find(x=>x.id===id);
+  renderNav(l?id:'home');
+  if(!l){view.innerHTML=home();window.scrollTo(0,0);return}
+  const i=L.indexOf(l),nx=L[i+1];
+  view.innerHTML=`<div class="kick"><span class="jp">${l.g}</span> บทที่ ${i+1} จาก ${L.length}</div><h2>${l.title}</h2><p class="goal">${l.goal}</p>${l.body()}
+<div class="finish"><button class="btn ${done.has(l.id)?'':'main'}" id="markdone">${done.has(l.id)?'✓ เรียนบทนี้แล้ว (กดเพื่อยกเลิก)':'เรียนบทนี้จบแล้ว'}</button>${nx?`<a class="btn" href="#${nx.id}">บทถัดไป: ${nx.title} →</a>`:''}</div>`;
+  window.scrollTo(0,0);
+  if(id==='numbers')initNum();if(id==='verbs')initVerb();if(id==='quiz')initQuiz();
+}
+
+/* numbers */
+const DK=['','いち','に','さん','よん','ご','ろく','なな','はち','きゅう'],DT=['','อิจิ','นิ','ซัง','ยน','โกะ','โระคุ','นะนะ','ฮะจิ','คีว'];
+function under10k(n){let k='',t='';const th=Math.floor(n/1000),h=Math.floor(n/100)%10,te=Math.floor(n/10)%10,o=n%10;
+  if(th){const m={1:['せん','เซ็น'],3:['さんぜん','ซังเซ็น'],8:['はっせん','ฮัสเซ็น']}[th]||[DK[th]+'せん',DT[th]+'เซ็น'];k+=m[0];t+=m[1]+' '}
+  if(h){const m={1:['ひゃく','ฮยะคุ'],3:['さんびゃく','ซัมบยะคุ'],6:['ろっぴゃく','ร็อปปยะคุ'],8:['はっぴゃく','ฮัปปยะคุ']}[h]||[DK[h]+'ひゃく',DT[h]+'ฮยะคุ'];k+=m[0];t+=m[1]+' '}
+  if(te){k+=(te>1?DK[te]:'')+'じゅう';t+=(te>1?DT[te]:'')+'จู '}
+  if(o){k+=DK[o];t+=DT[o]}return[k,t.trim()]}
+function toJa(n){if(n===0)return['ゼロ','เซะโระ'];const man=Math.floor(n/10000),r=n%10000;let k='',t='';if(man){const a=under10k(man);k+=a[0]+'まん';t+=a[1]+'มัง '}if(r){const b=under10k(r);k+=b[0];t+=b[1]}return[k,t.trim()]}
+function initNum(){const inp=document.getElementById('numin'),upd=()=>{const n=Math.max(0,Math.min(99999,Math.floor(+inp.value||0)));const[k,t]=toJa(n);document.getElementById('numk').textContent=k;document.getElementById('numt').textContent=t;return k};
+  inp.addEventListener('input',upd);upd();document.getElementById('numplay').addEventListener('click',()=>say(upd()))}
+
+/* verbs */
+function initVerb(){const sel=document.getElementById('vsel'),tab=document.getElementById('vtab'),r=()=>{const v=VERBS[+sel.value];
+  tab.innerHTML=`<thead><tr><th>รูป</th><th>ญี่ปุ่น</th><th>คำอ่าน</th><th>ความหมาย</th></tr></thead><tbody>${FORMS.map(f=>`<tr><td>${esc(f[0])}</td><td>${chip(v.k+f[0],'',v.d+f[0])}</td><td>${esc(v.t+f[1])}</td><td>${esc(v.m)} — ${esc(f[2])}</td></tr>`).join('')}</tbody>`};
+  sel.addEventListener('change',r);r()}
+
+/* quiz */
+const Q={set:'h',mode:'read',daku:false,ok:0,bad:0,streak:0,cur:null,miss:{}};
+function pool(){let p=BASIC.flat().filter(Boolean);if(Q.daku)p=p.concat(DAKU.flat().filter(x=>x&&x.k!=='ぢ'&&x.k!=='づ'));
+  const out=[];for(const x of p){if(Q.set.includes('h'))out.push({...x,c:x.k});if(Q.set.includes('k'))out.push({...x,c:kata(x.k)})}return out}
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function patsFor(n){const s=new Set(['H'+'L'.repeat(n-1),'L'+'H'.repeat(n-1)]);for(let k=2;k<n;k++)s.add('L'+'H'.repeat(k-1)+'L'.repeat(n-k));return[...s]}
+function newQ(){const qk=document.getElementById('qk'),o=document.getElementById('qopts');
+  if(Q.mode==='pitch'){const w=rnd(PW.filter(x=>!x.p.includes('|'))),opts=patsFor(w.p.length).sort(()=>Math.random()-.5).slice(0,4);if(!opts.includes(w.p))opts[0]=w.p;opts.sort(()=>Math.random()-.5);
+    Q.cur={a:{r:w.p,c:w.k,s:w.s,t:w.m},opts:opts.map(p=>({r:p})),answered:false};
+    document.getElementById('qhint').textContent='ฟังคำนี้ แล้วเลือกเส้นระดับเสียงที่ได้ยิน';qk.innerHTML=`<span style="font-size:.42em">${esc(w.k)}</span><div style="font-size:16px;color:var(--mute);font-weight:500;font-family:'IBM Plex Sans Thai'">${esc(w.m)}</div>`;
+    o.innerHTML=opts.map((p,i)=>`<button data-i="${i}">${pitch(w.k,p)}</button>`).join('');say(w.s);return}
+  const p=pool(),a=rnd(p),opts=[a];while(opts.length<4){const b=rnd(p);if(!opts.some(x=>x.r===b.r))opts.push(b)}opts.sort(()=>Math.random()-.5);Q.cur={a:{...a,s:a.c},opts,answered:false};
+  if(Q.mode==='read'){document.getElementById('qhint').textContent='ตัวนี้อ่านว่าอะไร';qk.textContent=a.c;o.innerHTML=opts.map((x,i)=>`<button data-i="${i}">${esc(x.t)} <small style="opacity:.7">${esc(x.r)}</small></button>`).join('')}
+  else{document.getElementById('qhint').textContent='ฟังแล้วเลือกตัวอักษรที่ได้ยิน';qk.innerHTML='<span style="font-size:.45em;color:var(--mute)">♪</span>';o.innerHTML=opts.map((x,i)=>`<button data-i="${i}" class="jp" style="font-size:32px;font-weight:700">${esc(x.c)}</button>`).join('');say(a.c)}}
+function answer(i){const c=Q.cur;if(!c||c.answered||!c.opts[i])return;c.answered=true;const right=c.opts[i].r===c.a.r;
+  document.querySelectorAll('#qopts button').forEach((b,j)=>{if(c.opts[j].r===c.a.r)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
+  if(right){Q.ok++;Q.streak++}else{Q.bad++;Q.streak=0;Q.miss[c.a.c]=c.a}
+  if(Q.mode==='listen')document.getElementById('qk').textContent=c.a.c;else say(c.a.s);
+  ['ok','bad','streak'].forEach(k=>document.getElementById('q'+k).textContent=Q[k]);
+  const m=Object.values(Q.miss);if(m.length)document.getElementById('qmiss').innerHTML=m.map(x=>chip(x.c,x.t+(x.r.length<5&&/[a-z]/.test(x.r)?' · '+x.r:''),x.s)).join('');
+  if(right)setTimeout(()=>{if(Q.cur===c)newQ()},1100)}
+function initQuiz(){const seg=(id,key)=>document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Q[key]=b.dataset.v;document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('qopt2').style.display=Q.mode==='pitch'?'none':'';newQ()});
+  seg('qset','set');seg('qmode','mode');document.getElementById('qdaku').addEventListener('change',e=>{Q.daku=e.target.checked;newQ()});
+  document.getElementById('qopts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.i)});
+  document.getElementById('qagain').addEventListener('click',()=>Q.cur&&say(Q.cur.a.s));document.getElementById('qnext').addEventListener('click',newQ);
+  Object.assign(Q,{ok:0,bad:0,streak:0,miss:{},cur:null,mode:'read'});
+  document.getElementById('qk').textContent='?';document.getElementById('qhint').textContent='กด "ข้อถัดไป" เพื่อเริ่ม'}
+
+/* global events */
+const SETS={b:BASIC,d:DAKU,y:YOON};
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-say]');
+  if(s){say(s.dataset.say);
+    if(s.classList.contains('cell')){document.querySelectorAll('.cell.sel').forEach(c=>c.classList.remove('sel'));s.classList.add('sel');const x=SETS[s.dataset.set].flat()[+s.dataset.i];const t=document.getElementById('teacher');if(t&&x)t.innerHTML=teacherHTML(x,kanaCv)}
+    if(s.hasAttribute('data-mouth')){document.querySelectorAll('.mcard').forEach(m=>m.classList.toggle('on',m===s));s.classList.remove('talk');void s.offsetWidth;s.classList.add('talk')}
+    const tw=s.closest('.teacher');if(tw){const m=tw.querySelector('.talk');if(m){m.classList.remove('talk');void m.offsetWidth;m.classList.add('talk')}}}
+  const sg=e.target.closest('#showseg button');
+  if(sg){lsSet('show',sg.dataset.v);const v=sg.dataset.v;document.querySelectorAll('#showseg button').forEach(b=>b.classList.toggle('on',b===sg));
+    document.querySelectorAll('.cell[data-r]').forEach(c=>c.querySelector('.r').textContent=v==='th'?c.dataset.t:v==='ro'?c.dataset.r:' ')}
+  if(e.target.closest('#markdone')){const id=location.hash.slice(1);done.has(id)?done.delete(id):done.add(id);saveDone();const y=window.scrollY;show();window.scrollTo(0,y)}
+});
+document.addEventListener('keydown',e=>{const m=e.target.closest&&e.target.closest('[data-say][role=button]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();m.click()}
+  if(location.hash==='#quiz'&&/^[1-4]$/.test(e.key))answer(+e.key-1);if(location.hash==='#quiz'&&e.key==='Enter'&&Q.cur&&Q.cur.answered)newQ()});
+window.addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>

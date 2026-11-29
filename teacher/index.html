@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ครูจตุพร · ภาษาญี่ปุ่น</title>
+<meta name="description" content="ครูจตุพร เทพบัณฑิต ครูสอนภาษาญี่ปุ่น JLPT N2 ศศ.บ. ภาษาญี่ปุ่น เกียรตินิยมอันดับ 1 มหาวิทยาลัยทักษิณ">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#ffe3ea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@700;900&family=Yuji+Boku&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident young sensei — bright, friendly, trustworthy
+   IDEA: spring in Tokyo: sakura blush to sky, ai-iro navy ink, a coral hanko
+   PICTURE: portrait on a blush-to-sky hero with drifting petals and a brush 先, verified badges, word marquee
+   COLOUR and TYPE: navy 1c2452 dominant ink and bands, sakura ffe3ea + sky e6ecff fields, coral ff5b6b accent, butter ffcf5c for highlights; Fredoka + IBM Plex Sans Thai, Yuji Boku brush
+   LAYOUT: full-bleed dark hero → marquee → light sections with a 6-col bento, timeline, cards → dark CTA/footer */
+:root{color-scheme:light dark;
+--m:#1c2452;--m2:#283270;--m3:#36428a;--gold:#ffcf5c;--red:#ff5b6b;--sak:#ffe3ea;--sky:#e6ecff;
+--bg:light-dark(#fffafb,#0f1226);--card:light-dark(#ffffff,#181d3a);--ink:light-dark(#1c2452,#eef0fb);--mute:light-dark(#5f6690,#a9afd0);--line:light-dark(#ece6f0,#2a3160);--tint:light-dark(#f6f3fb,#141936);
+--sh:light-dark(0 1px 2px #1c24520d,0 1px 2px #0005),light-dark(0 18px 40px -22px #1c245244,0 18px 40px -24px #000c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.fr{font-family:Fredoka,"IBM Plex Sans Thai",sans-serif}.jp{font-family:"Zen Maru Gothic",sans-serif}.brush{font-family:"Yuji Boku","Zen Maru Gothic",serif}
+a{color:inherit}
+.wrap{max-width:1200px;margin:auto;padding-inline:max(4vw,18px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* progress + nav */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:40}
+header{position:sticky;top:0;z-index:30;background:light-dark(#fffafbcc,#0f1226cc);backdrop-filter:blur(14px) saturate(1.5);color:var(--ink);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:600;font-size:19px}
+.logo img{border-radius:11px;box-shadow:0 6px 16px -6px #1c245288}
+.links{display:flex;gap:2px}
+.links a{text-decoration:none;padding:8px 13px;border-radius:99px;font-size:15px;color:var(--mute);min-height:42px;display:flex;align-items:center;white-space:nowrap}
+.links a:hover{color:var(--ink);background:var(--tint)}
+.links a.cta{background:var(--red);color:#fff;font-weight:600;margin-left:6px}
+/* hero */
+.hero{background:light-dark(linear-gradient(120deg,#ffe3ea 0%,#fff4f0 45%,#e6ecff 100%),linear-gradient(120deg,#2a1a33,#151a3d));color:var(--ink);position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(40% 50% at 78% 30%,#ffffffaa 0,transparent 70%)}
+.hero .kanji{position:absolute;z-index:-1;right:-2vw;top:-4vw;font-size:min(46vw,640px);line-height:1;color:var(--red);opacity:.07;pointer-events:none}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(44px,6vw,84px);padding-bottom:clamp(44px,6vw,80px)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:var(--ink);background:light-dark(#ffffffb3,#ffffff14);padding:6px 14px;border-radius:99px;box-shadow:var(--sh)}
+.eyebrow .dot{width:9px;height:9px;border-radius:50%;background:#22c07a;box-shadow:0 0 0 0 #22c07a88;animation:live 2s infinite}
+@keyframes live{70%{box-shadow:0 0 0 10px #5fd39a00}}
+.hero h1{margin:16px 0 18px;font-size:clamp(44px,6vw,80px);line-height:1;font-weight:600;letter-spacing:-.015em}
+.hero h1 .jp{color:var(--red);white-space:nowrap}
+.hero h1 .under{position:relative;white-space:nowrap}
+.hero h1 .under svg{position:absolute;left:-2%;bottom:-.18em;width:104%;height:.32em;overflow:visible}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:44ch;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:10px 26px;border-radius:99px;text-decoration:none;font-weight:600;font-size:16px;border:1.5px solid transparent;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn.g{background:var(--red);color:#fff;box-shadow:0 12px 26px -12px var(--red)}
+.btn.o{border-color:var(--ink);color:var(--ink)}.btn.o:hover{background:var(--ink);color:var(--bg)}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid light-dark(#1c245218,#ffffff1c)}
+.trust div{display:flex;flex-direction:column}
+.trust b{font-family:Fredoka,sans-serif;font-size:28px;line-height:1.1;color:var(--ink)}
+.trust span{font-size:13.5px;color:var(--mute)}
+.stage{position:relative;max-width:470px;width:100%;justify-self:center}
+.portrait{margin:0;aspect-ratio:4/5;border-radius:34px;overflow:hidden;position:relative;box-shadow:0 50px 80px -36px #1c2452aa;border:6px solid #fff;transform:rotate(1.5deg)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02)}
+.portrait figcaption{position:absolute;inset:auto 0 0;padding:60px 22px 20px;background:linear-gradient(transparent,#141a3ae6);color:#fff}
+.portrait figcaption b{display:block;font-size:21px}.portrait figcaption span{font-size:13.5px;color:#ffffffc4}
+.ring{position:absolute;inset:-18px;border:1.5px dashed #ff5b6b66;border-radius:44px;transform:rotate(-3deg);pointer-events:none}
+.badge{position:absolute;display:flex;gap:11px;align-items:center;background:#fffffff5;color:#1c2452;border-radius:18px;padding:11px 16px 11px 11px;box-shadow:0 24px 40px -18px #1c245288;animation:float 6s ease-in-out infinite}
+.badge i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;color:#fff;font-size:16px;flex:none}
+.badge b{display:block;font-size:15.5px;line-height:1.2}.badge small{display:block;font-size:12.5px;color:#5f6690;line-height:1.3}
+.b1{left:-12%;top:12%}.b1 i{background:var(--red);font-family:"Zen Maru Gothic";font-weight:900}
+.b2{right:-10%;bottom:16%;animation-delay:-3s}.b2 i{background:#22a06b}
+@keyframes float{50%{transform:translateY(-8px)}}
+.hanko{position:absolute;right:-4%;top:-4%;width:86px;height:86px;border-radius:14px;background:var(--red);color:#fff;display:grid;place-items:center;transform:rotate(10deg);box-shadow:0 14px 28px -12px #000b;font-size:44px;line-height:1}
+.hanko::after{content:"";position:absolute;inset:6px;border:2px solid #ffffffb0;border-radius:9px}
+.petals{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.petals i{position:absolute;top:-30px;width:16px;height:12px;background:#ffb3c1;border-radius:12px 1px 12px 1px;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{top:110%;margin-left:-120px;rotate:540deg}}
+/* marquee */
+.marq{background:var(--m);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-size:20px}
+.marq .t{display:inline-flex;gap:28px;animation:mq 38s linear infinite;padding-right:28px}
+.marq span{display:inline-flex;gap:10px;align-items:baseline}.marq small{font-family:"IBM Plex Sans Thai";font-size:14px;opacity:.85}
+.marq em{font-style:normal;color:#ffb3c1}
+@keyframes mq{to{transform:translateX(-100%)}}
+/* sections */
+section{padding:clamp(64px,8vw,112px) 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.sh h2{margin:0;font-size:clamp(30px,4vw,46px);line-height:1.1;font-weight:700;text-wrap:balance}
+.sh h2 .num{display:block;font-family:"Yuji Boku",serif;color:var(--red);font-size:.62em;font-weight:400;margin-bottom:6px}
+.sh p{margin:0;color:var(--mute);max-width:46ch}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,56px);align-items:start}
+.quote{font-size:clamp(22px,2.6vw,30px);line-height:1.5;font-weight:600;margin:0;text-wrap:pretty}
+.quote mark{background:linear-gradient(transparent 60%,#ffcf5c99 60%);color:inherit}
+.about p.body{color:var(--mute);margin:18px 0 0;max-width:60ch}
+.idcard{background:var(--card);border-radius:24px;padding:22px;box-shadow:var(--sh);border:1px solid var(--line)}
+.idcard dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;font-size:15px}
+.idcard dt{color:var(--mute)}.idcard dd{margin:0;font-weight:500}
+.idcard h3{margin:0 0 14px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.idcard h3 span{font-family:"Yuji Boku";color:var(--red);font-size:24px;font-weight:400}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.tile{background:var(--card);border-radius:26px;padding:24px;box-shadow:var(--sh);border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .2s}
+.tile:hover{transform:translateY(-3px)}
+.tile h3{margin:0 0 4px;font-size:19px;line-height:1.3}.tile p{margin:0;color:var(--mute);font-size:15px}
+.tile .k{font-size:13px;color:var(--red);font-weight:600;margin-bottom:6px;display:block}
+.t-n2{grid-column:span 3;grid-row:span 2;background:linear-gradient(150deg,#2d3a86,#1c2452 60%);color:#fff;border:0;display:flex;flex-direction:column;justify-content:space-between;min-height:340px}
+.t-n2 .big{font-family:Fredoka;font-size:clamp(84px,10vw,132px);line-height:.9;font-weight:600;color:var(--gold)}
+.t-n2 p{color:#ffffffc4}.t-n2 .k{color:#ffb3c1}
+.t-n2 .bk{position:absolute;right:-10px;bottom:-40px;font-size:220px;line-height:1;color:#ffffff10}
+.t-gpa{grid-column:span 3;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.gring{width:118px;height:118px;position:relative}
+.gring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gring circle{fill:none;stroke-width:10}.gring .bgc{stroke:var(--tint)}.gring .fg{stroke:var(--red);stroke-linecap:round;stroke-dasharray:0 999;transition:stroke-dasharray 1.4s ease}
+.gring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Fredoka;font-size:30px}
+.t-hon{grid-column:span 3}
+.t-med{grid-column:span 2}.t-kan{grid-column:span 2}.t-sak{grid-column:span 2}
+.medals{display:flex;gap:8px;margin:10px 0 2px}
+.medals span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#17201a;box-shadow:inset 0 -3px 0 #0002}
+.t-kan .kj{font-family:"Yuji Boku";font-size:54px;line-height:1;color:var(--red);margin-bottom:6px}
+.t-res{grid-column:span 6;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--tint)}
+.book{width:92px;height:122px;border-radius:6px 14px 14px 6px;background:linear-gradient(90deg,#141a3a 0 12px,var(--m3) 12px);color:var(--gold);display:grid;place-items:center;text-align:center;font-family:Fredoka;font-weight:600;font-size:14px;line-height:1.2;box-shadow:var(--sh);transform:rotate(-4deg)}
+.t-res .meta{font-size:14px;color:var(--mute);margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+/* timeline */
+.tl{position:relative;display:grid;gap:18px;max-width:900px}
+.tl::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--red),var(--line))}
+.job{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px}
+.job .pin{width:44px;height:44px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;font-family:"Zen Maru Gothic";font-weight:900;color:var(--ink);position:relative;z-index:1}
+.job.now .pin{background:var(--red);border-color:var(--red);color:#fff}
+.jc{background:var(--card);border-radius:22px;padding:20px 22px;box-shadow:var(--sh);border:1px solid var(--line)}
+.jc .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.jc h3{margin:0;font-size:19px}.jc .d{font-size:14px;color:var(--mute);white-space:nowrap}
+.jc h4{margin:2px 0 10px;font-weight:500;color:var(--red);font-size:15px}
+.jc ul{margin:0;padding-left:20px}.jc li{font-size:15.5px;margin:2px 0}
+.now-tag{font-size:12px;font-weight:600;background:#22c07a22;color:light-dark(#14804f,#5fd39a);padding:2px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
+/* class cards (reused) */
+/* journal carousel */
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 22px}
+.page{scroll-snap-align:start;aspect-ratio:3/4.3;border-radius:22px;position:relative;overflow:hidden;color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;box-shadow:var(--sh);transition:transform .2s}
+.page:hover{transform:translateY(-4px) rotate(-.6deg)}
+.page .top{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;font-size:12.5px;opacity:.9;font-family:Fredoka,sans-serif}
+.page svg.art{position:absolute;top:12%;left:10%;width:80%;height:33%}
+.page h3{margin:0;font-family:Fredoka,Mali,sans-serif;font-size:34px;line-height:1;font-weight:700}
+.page h3 em{font-family:Mali,sans-serif;font-style:normal;font-size:16px;display:block;font-weight:600;margin-bottom:6px;opacity:.95}
+.page p{margin:6px 0 0;font-size:14px;opacity:.9;line-height:1.45}
+.p1{background:linear-gradient(160deg,#ff8aa0,#e2486a)}.p2{background:linear-gradient(160deg,#7c8cff,#3f4bb8)}.p3{background:linear-gradient(160deg,#ffbe7a,#e57a3c)}.p4{background:linear-gradient(160deg,#4fc3a1,#1f8a74)}
+.page{cursor:default}
+.page .pact{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.page .top .open{text-decoration:none;background:#ffffff2e;padding:4px 11px;border-radius:99px;opacity:1;font-family:"IBM Plex Sans Thai",sans-serif;font-size:12.5px;margin-top:-4px}.page .top .open:hover{background:#ffffff50}
+.page .say{font-size:15px;font-weight:700;opacity:.9}
+.play{width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#1f2a22;cursor:pointer;display:grid;place-items:center;position:relative;flex:none;box-shadow:0 8px 18px -8px #000a}
+.play svg{width:18px;height:18px;fill:currentColor;margin-left:3px}
+.play .eq{display:none;gap:3px;align-items:end;height:18px}.play .eq i{width:4px;background:#1f2a22;border-radius:2px;animation:eq .8s ease-in-out infinite}
+.play .eq i:nth-child(2){animation-delay:.15s}.play .eq i:nth-child(3){animation-delay:.3s}.play .eq i:nth-child(4){animation-delay:.45s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+.page.live .play svg{display:none}.page.live .play .eq{display:flex}
+.page.live .play::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #fff;animation:ring 1.2s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
+.page.live .mo{animation:talk2 .32s ease-in-out infinite alternate;transform-origin:100px 70px}
+@keyframes talk2{from{transform:scaleY(.35)}to{transform:scaleY(1.05)}}
+.page.live .d{animation:pd 1.4s ease-in-out infinite}
+.d1{animation-delay:.2s!important}.d2{animation-delay:.4s!important}.d3{animation-delay:.6s!important}.d4{animation-delay:.8s!important}
+@keyframes pd{0%,100%{r:11}20%{r:16}}
+.page.live .st1{animation:steam 1.2s ease-in-out infinite}
+@keyframes steam{0%{transform:translateY(6px);opacity:0}50%{opacity:1}100%{transform:translateY(-6px);opacity:0}}
+.page.live .qk{animation:pop .5s ease-in-out infinite alternate;transform-origin:100px 64px}
+@keyframes pop{to{transform:scale(1.15) rotate(-6deg)}}
+.vnote{text-align:center;color:var(--mute);font-size:13.5px;margin:6px 0 0}
+.arrows{display:flex;gap:10px;justify-content:center}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.page{cursor:default}
+.page .pact{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.page .top .open{text-decoration:none;background:#ffffff2e;padding:4px 11px;border-radius:99px;opacity:1;font-family:"IBM Plex Sans Thai",sans-serif;font-size:12.5px;margin-top:-4px}.page .top .open:hover{background:#ffffff50}
+.page .say{font-size:15px;font-weight:700;opacity:.9}
+.play{width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#1f2a22;cursor:pointer;display:grid;place-items:center;position:relative;flex:none;box-shadow:0 8px 18px -8px #000a}
+.play svg{width:18px;height:18px;fill:currentColor;margin-left:3px}
+.play .eq{display:none;gap:3px;align-items:end;height:18px}.play .eq i{width:4px;background:#1f2a22;border-radius:2px;animation:eq .8s ease-in-out infinite}
+.play .eq i:nth-child(2){animation-delay:.15s}.play .eq i:nth-child(3){animation-delay:.3s}.play .eq i:nth-child(4){animation-delay:.45s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+.page.live .play svg{display:none}.page.live .play .eq{display:flex}
+.page.live .play::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #fff;animation:ring 1.2s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
+.page.live .mo{animation:talk2 .32s ease-in-out infinite alternate;transform-origin:100px 70px}
+@keyframes talk2{from{transform:scaleY(.35)}to{transform:scaleY(1.05)}}
+.page.live .d{animation:pd 1.4s ease-in-out infinite}
+.d1{animation-delay:.2s!important}.d2{animation-delay:.4s!important}.d3{animation-delay:.6s!important}.d4{animation-delay:.8s!important}
+@keyframes pd{0%,100%{r:11}20%{r:16}}
+.page.live .st1{animation:steam 1.2s ease-in-out infinite}
+@keyframes steam{0%{transform:translateY(6px);opacity:0}50%{opacity:1}100%{transform:translateY(-6px);opacity:0}}
+.page.live .qk{animation:pop .5s ease-in-out infinite alternate;transform-origin:100px 64px}
+@keyframes pop{to{transform:scale(1.15) rotate(-6deg)}}
+.vnote{text-align:center;color:var(--mute);font-size:13.5px;margin:6px 0 0}
+.arrows{display:flex;gap:10px;justify-content:center}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.page .top{left:18px;right:18px}
+/* teach */
+.teach{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lv{background:var(--card);border-radius:24px;padding:24px;box-shadow:var(--sh);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;transition:transform .2s,border-color .2s}
+.lv:hover{transform:translateY(-4px);border-color:var(--c)}
+.lv .k{font-family:"Yuji Boku";font-size:52px;line-height:1.05;color:var(--c)}
+.lv h3{margin:0;font-size:19px}.lv p{margin:0;color:var(--mute);font-size:15px}
+.lv ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:var(--ink)}
+.cband{background:linear-gradient(120deg,#ff5b6b,#ff8aa0 55%,#ffb38a);color:#fff;border-radius:34px;padding:clamp(30px,5vw,60px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;position:relative;overflow:hidden;margin-top:40px}
+.cband .bk{position:absolute;right:4%;top:-30px;font-size:240px;line-height:1;color:#ffffff22}
+.cband h3{margin:0 0 6px;font-size:clamp(26px,3.2vw,38px);line-height:1.15}
+.cband p{margin:0;color:#ffffffe6;max-width:50ch}
+/* pricing */
+.trial{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(120deg,#ffe3ea,#fff4e6);border:1.5px dashed #ff5b6b88;border-radius:24px;padding:18px 22px;margin-bottom:18px;color:#1c2452}
+.tl1{display:flex;gap:16px;align-items:center}.tl1 b{display:block;font-size:19px}.tl1 span{font-size:15px;color:#5f6690}
+.gift{flex:none;width:64px;height:64px;border-radius:18px;background:#ff5b6b;color:#fff!important;display:grid;place-items:center;font-family:Fredoka;font-weight:700;font-size:15px!important;transform:rotate(-6deg)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.plan{background:var(--card);border-radius:28px;padding:26px;box-shadow:var(--sh);border:1.5px solid var(--line);display:flex;flex-direction:column;gap:6px;position:relative}
+.plan.hot{border-color:var(--red);box-shadow:0 30px 60px -30px #ff5b6b88;transform:translateY(-8px)}
+.plan .pk{font-size:13.5px;color:var(--red);font-weight:600}.plan h3{margin:0;font-size:21px}
+.pr{display:flex;align-items:baseline;gap:8px;margin:8px 0 0}.pr b{font-family:Fredoka;font-size:52px;line-height:1;font-weight:600}.pr s{color:var(--mute);font-size:17px}.pr span{color:var(--mute)}
+.avg{margin:0;font-size:14.5px;color:var(--mute)}.avg b{color:#14a063}
+.plan ul{list-style:none;padding:0;margin:12px 0 18px;display:grid;gap:7px;flex:1}
+.plan li{padding-left:28px;position:relative;font-size:15.5px}.plan li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#22c07a22;color:#14a063;display:grid;place-items:center;font-size:12px;font-weight:700}
+.plan .btn{justify-content:center}
+.ribbon{position:absolute;top:-13px;right:22px;background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:4px 14px;border-radius:99px;box-shadow:0 8px 16px -8px var(--red)}.ribbon.alt{background:var(--m)}
+.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.ex{display:flex;gap:16px;align-items:center;background:var(--card);border-radius:22px;padding:18px 20px;border:1px solid var(--line)}
+.ex>b{font-size:34px;color:var(--red);line-height:1;white-space:nowrap}.ex>b small{font-size:13px;color:var(--mute);font-family:"IBM Plex Sans Thai"}
+.ex h4{margin:0;font-size:17px}.ex p{margin:0;font-size:14.5px;color:var(--mute)}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;background:var(--card);border-radius:28px;padding:clamp(22px,3vw,34px);box-shadow:var(--sh);margin-top:18px;border:1px solid var(--line)}
+.calc h3{margin:0 0 4px;font-size:22px}.muted{color:var(--mute);font-size:15px;margin:0}
+.lab{display:block;margin:22px 0 8px;font-weight:500}.lab b{font-family:Fredoka;font-size:24px;color:var(--red)}
+input[type=range]{width:100%;accent-color:#ff5b6b;height:28px}
+.seg2{display:inline-flex;background:var(--tint);border-radius:14px;padding:4px;margin-top:14px;gap:4px;flex-wrap:wrap}
+.seg2 button{border:0;background:none;font:inherit;color:var(--mute);padding:8px 16px;border-radius:11px;min-height:44px;cursor:pointer}.seg2 button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:var(--sh)}
+.res{background:linear-gradient(150deg,#2d3a86,#1c2452);color:#fff;border-radius:22px;padding:22px}
+.res .muted{color:#ffffffb0}.tot{font-size:clamp(44px,6vw,60px);line-height:1.05;font-weight:600}.tot small{font-size:18px;font-family:"IBM Plex Sans Thai";font-weight:400}
+.rsub{font-size:14.5px;color:#ffffffcc}.save{display:inline-block;margin:10px 0 16px;background:#ffcf5c;color:#1c2452;font-weight:600;font-size:14px;padding:3px 12px;border-radius:99px}.save:empty{display:none}
+.res .btn{width:100%;justify-content:center}.res small.muted{font-size:13px}
+.syl{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:24px;margin-top:18px;align-items:start}
+.syl h3{margin:0 0 6px;font-size:22px}
+.syl ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;counter-reset:l}
+.syl a{display:flex;gap:10px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-size:15px;min-height:46px}
+.syl a:hover{border-color:var(--red)}.syl a .jp{width:30px;height:30px;border-radius:9px;background:var(--sak);color:#d43b55;display:grid;place-items:center;font-weight:900;flex:none}
+.syl a small{margin-left:auto;color:var(--mute);white-space:nowrap}
+.faq{margin-top:26px;display:grid;gap:10px;max-width:860px}
+.faq details{background:var(--card);border-radius:18px;border:1px solid var(--line);padding:4px 20px}
+.faq summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}.faq summary::after{content:"+";color:var(--red);font-size:22px;line-height:1}.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 14px;color:var(--mute)}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:35;display:none;align-items:center;justify-content:space-between;gap:12px;background:#1c2452f2;backdrop-filter:blur(10px);color:#fff;border-radius:20px;padding:10px 10px 10px 18px;box-shadow:0 20px 40px -14px #1c2452aa;transform:translateY(140%);transition:transform .35s}
+.sticky.show{transform:none}.sticky b{display:block;font-size:15px}.sticky span{font-size:13px;color:#ffffffb8}.sticky .btn{min-height:46px;padding:8px 20px}
+@media(max-width:980px){.plans{grid-template-columns:1fr}.plan.hot{transform:none}.calc,.syl{grid-template-columns:1fr}.sticky{display:flex}}
+@media(max-width:600px){.extras{grid-template-columns:1fr}.syl ol{grid-template-columns:1fr}}
+footer{background:var(--m);color:#ffffffb8;padding:48px 0 28px;font-size:15px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:28px}
+footer h4{color:#fff;margin:0 0 8px;font-size:15px}footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:var(--gold)}
+.copy{border-top:1px solid #ffffff1a;margin-top:30px;padding-top:16px;font-size:13.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:980px){.links a:not(.cta){display:none}.hgrid,.about{grid-template-columns:1fr}.stage{max-width:400px;margin-top:10px}.b1{left:-4%}.b2{right:-4%}.teach{grid-template-columns:repeat(2,minmax(0,1fr))}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento>.tile{grid-column:span 2}.t-med,.t-kan,.t-sak{grid-column:span 1!important}.t-n2{grid-row:auto;min-height:260px}.cband{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+@media(max-width:600px){.teach,.bento{grid-template-columns:1fr}.t-med,.t-kan,.t-sak{grid-column:span 2!important}.t-res{grid-template-columns:1fr}.t-gpa{grid-template-columns:1fr}.badge{padding:8px 12px 8px 8px}.badge small{display:none}.b1{left:-2%;top:6%}.b2{right:-2%;bottom:20%}.hanko{width:64px;height:64px;font-size:32px;right:2%}.strip{grid-auto-columns:80%}.marq{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header><div class="wrap nav">
+  <a class="logo fr" href="#top"><img src="icon.svg" alt="" width="40" height="40">Jatupohn sensei</a>
+  <nav class="links"><a href="#about">เกี่ยวกับครู</a><a href="#awards">ผลงาน</a><a href="#journal">ลองฟังเสียง</a><a href="#teach">สอนอะไร</a><a href="#price">ราคา</a><a href="#price" class="cta">ทดลองเรียนฟรี</a></nav>
+</div></header>
+
+<div class="hero" id="top">
+  <div class="kanji brush" aria-hidden="true">先</div><div class="petals" aria-hidden="true"><i style="left:8%;animation-delay:-2s;animation-duration:14s;transform:scale(1)"></i><i style="left:22%;animation-delay:-9s;animation-duration:18s;transform:scale(0.7)"></i><i style="left:38%;animation-delay:-5s;animation-duration:16s;transform:scale(0.9)"></i><i style="left:55%;animation-delay:-12s;animation-duration:20s;transform:scale(0.6)"></i><i style="left:68%;animation-delay:-3s;animation-duration:15s;transform:scale(1.1)"></i><i style="left:82%;animation-delay:-7s;animation-duration:19s;transform:scale(0.8)"></i><i style="left:93%;animation-delay:-1s;animation-duration:17s;transform:scale(0.7)"></i></div>
+  <div class="wrap hgrid">
+    <div>
+      <a class="eyebrow" href="#price" style="text-decoration:none"><span class="dot"></span>ทดลองเรียนฟรี 30 นาที · ต่อไปชั่วโมงละ 200 บาท →</a>
+      <h1 class="fr">เรียน <span class="jp">日本語</span><br>กับ<span class="under">ครูจตุพร<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2 14 Q60 2 120 10 T198 8" fill="none" stroke="#ffcf5c" stroke-width="9" stroke-linecap="round"/></svg></span></h1>
+      <p class="lead">บัณฑิตภาษาญี่ปุ่นเกียรตินิยมอันดับ 1 สอบผ่าน JLPT N2 สอนให้ออกเสียงถูกตั้งแต่วันแรก แล้วพาไปถึงประโยคที่ใช้ได้จริงในชีวิตและการทำงาน</p>
+      <div class="row" style="margin-top:26px"><a class="btn g" href="#price">ดูราคาและโปรโมชัน →</a><a class="btn o" href="https://jobjatupohn041146-star.github.io/japanese-course/">ลองคอร์สออนไลน์ฟรี</a></div>
+      <div class="trust"><div><b>N2</b><span>JLPT · 2026</span></div><div><b>3.91</b><span>เกรดเฉลี่ยสะสม</span></div><div><b>1st</b><span>Class Honors</span></div><div><b>JSAT</b><span>งานวิจัยตีพิมพ์</span></div></div>
+    </div>
+    <div class="stage">
+      <div class="ring"></div>
+      <figure class="portrait"><img src="profile-hero.jpg" alt="ครูจตุพร เทพบัณฑิต" width="480" height="600"><figcaption><b>จตุพร เทพบัณฑิต</b><span>Japanese Language Teacher · <span class="jp">日本語教師</span></span></figcaption></figure>
+      <div class="hanko brush" aria-hidden="true">合</div>
+      <div class="badge b1"><i>N2</i><div><b>JLPT N2 ผ่านแล้ว</b><small>The Japan Foundation · ส.ค. 2026</small></div></div>
+      <div class="badge b2"><i>✓</i><div><b>เกียรตินิยมอันดับ 1</b><small>ศศ.บ. ภาษาญี่ปุ่น · ม.ทักษิณ</small></div></div>
+    </div>
+  </div>
+</div>
+<div class="marq" aria-hidden="true"><div class="t jp" id="mq"></div></div>
+
+<section id="about"><div class="wrap">
+  <div class="sh"><h2><span class="num">自己紹介</span>เกี่ยวกับครู</h2></div>
+  <div class="about">
+    <div class="reveal">
+      <p class="quote">"ผมอยากให้การเริ่มเรียนภาษาญี่ปุ่น<mark>ไม่น่ากลัว</mark> เริ่มจากเสียงที่ถูกต้อง แล้วค่อย ๆ ต่อยอดเป็น<mark>ประโยคที่ใช้ได้จริง</mark>"</p>
+      <p class="body">ผมเรียนเอกภาษาและวัฒนธรรมญี่ปุ่นที่มหาวิทยาลัยทักษิณ ฝึกทั้งการฟัง–พูด การแปล และการเป็นล่าม เคยฝึกงานกับบริษัทที่ทำงานร่วมกับธุรกิจญี่ปุ่น ช่วยล่ามในงานธุรกิจและประสานงานกับคู่ค้าชาวญี่ปุ่น ปัจจุบันทำงานด้านเทเลเซลส์ที่ Eureka ซึ่งฝึกให้อธิบายเรื่องยากให้เข้าใจง่ายและฟังคนตรงหน้าให้มาก ทักษะนี้ผมใช้ในการสอนทุกครั้ง</p>
+    </div>
+    <div class="idcard reveal"><h3>ข้อมูลครู <span>名刺</span></h3><dl>
+      <dt>ชื่อ</dt><dd>จตุพร เทพบัณฑิต</dd>
+      <dt>English</dt><dd>Jatupohn Thepbundit</dd>
+      <dt>日本語</dt><dd class="jp">ジャトゥポン・テープブンディット</dd>
+      <dt>วุฒิ</dt><dd>ศศ.บ. ภาษาญี่ปุ่น (เกียรตินิยมอันดับ 1)</dd>
+      <dt>ภาษา</dt><dd>ไทย (เจ้าของภาษา) · ญี่ปุ่น (N2) · อังกฤษ (สื่อสารได้)</dd>
+      <dt>ที่อยู่</dt><dd>นครศรีธรรมราช</dd></dl></div>
+  </div>
+</div></section>
+
+<section id="awards" style="background:var(--tint)"><div class="wrap">
+  <div class="sh"><h2><span class="num">実績</span>ผลงานและรางวัล</h2><p>วุฒิ ใบรับรอง และรางวัลที่ได้รับระหว่างเรียน</p></div>
+  <div class="bento">
+    <div class="tile t-n2 reveal"><div><span class="k">日本語能力試験 · JLPT</span><h3 style="font-size:22px">ผ่านการสอบวัดระดับภาษาญี่ปุ่น</h3></div><div class="big">N2</div><p>จัดสอบโดย The Japan Foundation และ Japan Educational Exchanges and Services · สอบกรกฎาคม 2026 · ใบรับรองลงวันที่ 18 สิงหาคม 2026</p><div class="bk brush" aria-hidden="true">合格</div></div>
+    <div class="tile t-gpa reveal"><div class="gring"><svg viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="50"/><circle class="fg" id="gfg" cx="60" cy="60" r="50"/></svg><b>3.91</b></div><div><span class="k">GPAX จาก 4.00</span><h3>เกรดเฉลี่ยสะสม 3.91</h3><p>135 หน่วยกิต ตลอด 4 ปี (2022–2026)</p></div></div>
+    <div class="tile t-hon reveal"><span class="k">มหาวิทยาลัยทักษิณ · 2026</span><h3>ศิลปศาสตรบัณฑิต สาขาภาษาญี่ปุ่น เกียรตินิยมอันดับ 1</h3><p>คณะมนุษยศาสตร์และสังคมศาสตร์ สำเร็จการศึกษา 30 มีนาคม 2026</p></div>
+    <div class="tile t-med reveal"><span class="k">รางวัลเรียนดี</span><h3>เหรียญเพชร ทอง และเงิน</h3><div class="medals"><span style="background:#cfe8f5">เพชร</span><span style="background:#f2c75c">ทอง</span><span style="background:#d9dde0">เงิน</span></div><p>รางวัลผลการเรียนดีเด่น</p></div>
+    <div class="tile t-kan reveal"><div class="kj">漢字</div><h3>ชนะเลิศ Kanji Battle</h3><p>การแข่งขันคันจิ จัดโดยมหาวิทยาลัยทักษิณ</p></div>
+    <div class="tile t-sak reveal"><span class="k">โครงการแลกเปลี่ยน · อบรม</span><h3>Sakura Science Exchange Program</h3><p>และอบรมการใช้ Generative AI (Gemini Deep Research, NotebookLM)</p></div>
+    <div class="tile t-res reveal"><div class="book">JSAT<br>19th<br><small style="font-size:10px;opacity:.8">2025</small></div><div><span class="k">งานวิจัย · ผ่านการพิจารณาโดยผู้ทรงคุณวุฒิ</span><h3>การวิเคราะห์วัจนกรรมเชิงความรักของตัวละครในซีรีส์ "Nevertheless, The Shape of Love" เวอร์ชันญี่ปุ่น</h3><p>วิเคราะห์บทสนทนาตามทฤษฎีวัจนกรรมของ Searle และความสัมพันธ์กับ <span class="jp">本音</span> (ฮนเนะ) และ <span class="jp">建前</span> (ทาเทมาเอะ)</p><div class="meta">พีรภัทร อ่อนจันทร์อม, <b style="color:var(--ink)">จตุพร เทพบัณฑิต</b>, ปิยาพัชร ทุมหลอ, พัชราภรณ์ นิลอุบล, ชัยยศ รองเดช · การประชุมวิชาการระดับชาติ สมาคมญี่ปุ่นศึกษาแห่งประเทศไทย ครั้งที่ 19 · ม.ทักษิณ 18–19 ธ.ค. 2568</div>
+      <div class="tags"><span>สัทศาสตร์ภาษาญี่ปุ่น</span><span>การเป็นล่าม</span><span>การแปล</span><span>การสื่อสารและการนำเสนอ</span><span>ภาษาศาสตร์สังคม</span><span>ญี่ปุ่นเพื่อการท่องเที่ยวและโรงแรม</span></div></div></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="sh"><h2><span class="num">職歴</span>ประสบการณ์ทำงาน</h2><p>งานที่ฝึกการสื่อสาร การอธิบาย และการใช้ภาษาญี่ปุ่นในบริบทธุรกิจ</p></div>
+  <div class="tl">
+    <div class="job now reveal"><div class="pin">今</div><div class="jc"><div class="top"><h3>Eureka<span class="now-tag">ปัจจุบัน</span></h3><span class="d">ปัจจุบัน</span></div><h4>Telesales</h4><ul>
+      <li>ให้ข้อมูลและแนะนำสินค้าหรือบริการแก่ลูกค้าทางโทรศัพท์</li>
+      <li>ฝึกการฟังความต้องการ อธิบายให้กระชับ และตอบคำถามแบบเรียลไทม์</li></ul></div></div>
+    <div class="job reveal"><div class="pin">通</div><div class="jc"><div class="top"><h3>Kaigai Advisory Co., Ltd.</h3><span class="d">พ.ย. 2025 – ก.พ. 2026</span></div><h4>นักศึกษาฝึกงาน ฝ่ายวิจัยการตลาด</h4><ul>
+      <li>ช่วยล่ามในงาน "Taitoku Business Event 2025" และการเจรจาธุรกิจ</li>
+      <li>ประสานงานกับบริษัทญี่ปุ่นและคู่ค้า</li>
+      <li>สำรวจตลาด รวบรวมข้อมูล และวิเคราะห์ตลาด</li>
+      <li>เตรียมเอกสารประชุมและจดบันทึกการประชุม</li></ul></div></div>
+  </div>
+</div></section>
+
+<section id="journal" style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2><span class="num">体験</span>หนึ่งวันในห้องเรียน</h2><p>กด ▶ บนการ์ดเพื่อฟังเสียงภาษาญี่ปุ่น แล้วดูปาก กราฟเสียง และตัวอักษรขยับตาม</p></div>
+  <div class="strip" id="strip">
+    <div class="page p1 reveal" data-say="あ、い、う、え、お"><div class="top"><span>page 01</span><a class="open" href="https://jobjatupohn041146-star.github.io/japanese-course/#sounds">เปิดบทเรียน →</a></div><svg class="art a-mouth" viewBox="0 0 200 140"><rect x="40" y="26" width="120" height="88" rx="44" fill="#ffffff26"/><g class="mo"><ellipse cx="100" cy="70" rx="42" ry="26" fill="#f3a3a0"/><ellipse cx="100" cy="70" rx="30" ry="17" fill="#5a1f26"/><rect x="72" y="54" width="56" height="7" rx="2" fill="#fff"/></g><path class="tw" d="M168 34l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#ffd65a"/></svg>
+      <h3><em>8:00 · warm up</em>mouth &amp; sounds</h3><p>ดูรูปปาก แล้วออกเสียงสระตาม</p>
+      <div class="pact"><button class="play" aria-label="ฟังเสียง あ、い、う、え、お"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><span class="eq"><i></i><i></i><i></i><i></i></span></button><span class="say jp">あ、い、う、え、お</span></div></div>
+    <div class="page p2 reveal" data-say="ありがとう"><div class="top"><span>page 02</span><a class="open" href="https://jobjatupohn041146-star.github.io/japanese-course/#pitch">เปิดบทเรียน →</a></div><svg class="art a-pitch" viewBox="0 0 200 140"><polyline points="25,92 62,40 100,40 138,92 175,92" fill="none" stroke="#ffffffaa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle class="d d0" cx="25" cy="92" r="11" fill="#26375f"/><circle class="d d1" cx="62" cy="40" r="11" fill="#ffd65a"/><circle class="d d2" cx="100" cy="40" r="11" fill="#ffd65a"/><circle class="d d3" cx="138" cy="92" r="11" fill="#26375f"/><circle class="d d4" cx="175" cy="92" r="11" fill="#26375f"/><text x="25" y="128" text-anchor="middle" font-family="Zen Maru Gothic" font-weight="900" font-size="20" fill="#fff">あ</text><text x="62" y="128" text-anchor="middle" font-family="Zen Maru Gothic" font-weight="900" font-size="20" fill="#fff">り</text><text x="100" y="128" text-anchor="middle" font-family="Zen Maru Gothic" font-weight="900" font-size="20" fill="#fff">が</text><text x="138" y="128" text-anchor="middle" font-family="Zen Maru Gothic" font-weight="900" font-size="20" fill="#fff">と</text><text x="175" y="128" text-anchor="middle" font-family="Zen Maru Gothic" font-weight="900" font-size="20" fill="#fff">う</text></svg>
+      <h3><em>10:00 · listen</em>high &amp; low</h3><p>ฟังเสียงสูง–ต่ำ จุดเหลืองคือเสียงสูง</p>
+      <div class="pact"><button class="play" aria-label="ฟังเสียง ありがとう"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><span class="eq"><i></i><i></i><i></i><i></i></span></button><span class="say jp">ありがとう</span></div></div>
+    <div class="page p3 reveal" data-say="ひらがな"><div class="top"><span>page 03</span><a class="open" href="https://jobjatupohn041146-star.github.io/japanese-course/#hiragana">เปิดบทเรียน →</a></div><svg class="art a-cup" viewBox="0 0 200 140"><path class="st1" d="M86 28q-8-10 0-20M100 30q-8-10 0-20M114 28q-8-10 0-20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="100" cy="82" r="50" fill="#f4e6d4"/><circle cx="100" cy="82" r="39" fill="#c6905f"/><text x="100" y="96" text-anchor="middle" font-family="Zen Maru Gothic" font-weight="900" font-size="40" fill="#fff">ひ</text><path d="M150 70q22 0 22 13t-22 13" stroke="#f4e6d4" stroke-width="9" fill="none"/></svg>
+      <h3><em>13:00 · coffee break</em>ひらがな</h3><p>จิบกาแฟ แล้วอ่านฮิรางานะทีละแถว</p>
+      <div class="pact"><button class="play" aria-label="ฟังเสียง ひらがな"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><span class="eq"><i></i><i></i><i></i><i></i></span></button><span class="say jp">ひらがな</span></div></div>
+    <div class="page p4 reveal" data-say="がんばって！"><div class="top"><span>page 04</span><a class="open" href="https://jobjatupohn041146-star.github.io/japanese-course/#quiz">เปิดบทเรียน →</a></div><svg class="art a-quiz" viewBox="0 0 200 140"><rect x="36" y="16" width="128" height="104" rx="18" fill="#ffffff26"/><text class="qk" x="100" y="82" text-anchor="middle" font-family="Zen Maru Gothic" font-weight="900" font-size="56" fill="#fff">頑</text><rect x="54" y="96" width="40" height="12" rx="6" fill="#8fbf7a"/><rect x="106" y="96" width="40" height="12" rx="6" fill="#ffffff55"/><path class="tw" d="M166 12l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#ffd65a"/></svg>
+      <h3><em>16:00 · mini quiz</em>you got this!</h3><p>ทายตัวอักษร เก็บคะแนนต่อเนื่อง</p>
+      <div class="pact"><button class="play" aria-label="ฟังเสียง がんばって！"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><span class="eq"><i></i><i></i><i></i><i></i></span></button><span class="say jp">がんばって！</span></div></div>
+  </div>
+  <div class="arrows"><button id="prev" aria-label="หน้าก่อนหน้า">←</button><button id="next" aria-label="หน้าถัดไป">→</button></div>
+  <p class="vnote" id="vnote"></p>
+</div></section>
+
+<section id="teach" style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2><span class="num">授業</span>เรียนอะไรกับครูได้บ้าง</h2><p>หัวข้อที่สอนได้ตามพื้นฐานการเรียนและประสบการณ์ สอบถามรูปแบบการเรียนและตารางได้ทาง Facebook</p></div>
+  <div class="teach">
+    <div class="lv reveal" style="--c:#22a06b"><div class="k">あ</div><h3>เริ่มต้นจากศูนย์</h3><p>สำหรับคนที่ยังอ่านไม่ออก</p><ul><li>ฮิรางานะ คาตาคานะ</li><li>คำทักทาย แนะนำตัว</li><li>ประโยค です/ます</li></ul></div>
+    <div class="lv reveal" style="--c:#ff5b6b"><div class="k">音</div><h3>ออกเสียงให้เป๊ะ</h3><p>แก้สำเนียงแบบคนไทย</p><ul><li>รูปปาก เสียงยาว–สั้น</li><li>っ และ ん</li><li>เสียงสูง–ต่ำ</li></ul></div>
+    <div class="lv reveal" style="--c:#e09a1a"><div class="k">試</div><h3>เตรียมสอบ JLPT</h3><p>จากประสบการณ์สอบผ่าน N2</p><ul><li>คำศัพท์และคันจิ</li><li>ไวยากรณ์</li><li>เทคนิคการฟัง</li></ul></div>
+    <div class="lv reveal" style="--c:#4b5fd6"><div class="k">仕</div><h3>ญี่ปุ่นเพื่อการทำงาน</h3><p>สำหรับงานบริการและสำนักงาน</p><ul><li>ภาษาสุภาพ (敬語)</li><li>การนำเสนอ อีเมล</li><li>โรงแรม ท่องเที่ยว</li></ul></div>
+  </div>
+  <div class="cband reveal"><div class="bk brush" aria-hidden="true">学</div><div><h3>ลองเรียนเองก่อนก็ได้ ฟรี 10 บท</h3><p>คอร์สออนไลน์ที่ครูทำไว้ มีเสียง รูปปาก และเสียงสูง–ต่ำ ฝึกเองได้ทุกวัน พอพร้อมแล้วค่อยมาเรียนตัวต่อตัวกับครู</p></div>
+    <div class="row"><a class="btn" style="background:#fff;color:#1c2452" href="https://jobjatupohn041146-star.github.io/japanese-course/">เข้าเรียนฟรี →</a><a class="btn" style="border-color:#fff;color:#fff" href="#price">ดูราคาเรียนกับครู</a></div></div>
+</div></section>
+
+<section id="price" style="background:var(--tint)"><div class="wrap">
+  <div class="sh"><h2><span class="num">料金</span>ราคาเรียนตัวต่อตัว</h2><p>ชั่วโมงละ 200 บาท ยิ่งเรียนต่อเนื่องยิ่งคุ้ม ใช้หลักสูตรเดียวกับคอร์สออนไลน์ เรียนกับครูแล้วกลับไปทบทวนเองได้ทุกวัน</p></div>
+  <div class="trial reveal"><div class="tl1"><span class="gift">FREE</span><div><b>ทดลองเรียนครั้งแรก 30 นาที ฟรี</b><span>คุยเป้าหมาย วัดระดับ และลองฝึกออกเสียงกับครู ไม่มีค่าใช้จ่าย</span></div></div><a class="btn g" href="https://www.facebook.com/ctu.phr.theph.banthit/" data-msg="สวัสดีครับครูจตุพร ขอจองทดลองเรียนฟรี 30 นาทีครับ">จองทดลองเรียน →</a></div>
+  <div class="plans">
+    <div class="plan reveal"><span class="pk">จ่ายรายครั้ง</span><h3>รายชั่วโมง</h3><div class="pr"><b>200</b><span>บาท / ชม.</span></div><p class="avg">เรียนเมื่อสะดวก ไม่ต้องซื้อแพ็ก</p><ul><li>เรียนตัวต่อตัวกับครู</li><li>เลือกหัวข้อเองได้</li><li>เหมาะกับถามเฉพาะเรื่อง หรือเตรียมก่อนสอบ</li></ul><a class="btn o" href="https://www.facebook.com/ctu.phr.theph.banthit/" data-msg="สวัสดีครับครูจตุพร สนใจเรียนรายชั่วโมงครับ">เลือกแบบนี้</a></div>
+    <div class="plan hot reveal"><span class="ribbon">ยอดนิยม</span><span class="pk">แพ็ก 10 ชั่วโมง</span><h3>เริ่มอ่านออก พูดได้</h3><div class="pr"><s>2,000</s><b>1,800</b><span>บาท</span></div><p class="avg">เฉลี่ย <b>180 บาท/ชม.</b> · ประหยัด 200 บาท</p><ul><li>ฮิรางานะ คาตาคานะ ครบ</li><li>ออกเสียงถูก รู้เสียงสูง–ต่ำ</li><li>ทักทาย แนะนำตัว นับเลข</li></ul><a class="btn g" href="https://www.facebook.com/ctu.phr.theph.banthit/" data-msg="สวัสดีครับครูจตุพร สนใจแพ็ก 10 ชั่วโมง (1,800 บาท) ครับ">เลือกแพ็กนี้</a></div>
+    <div class="plan reveal"><span class="ribbon alt">คุ้มที่สุด</span><span class="pk">แพ็ก 20 ชั่วโมง · คอร์สเริ่มต้นครบ 10 บท</span><h3>ญี่ปุ่นพื้นฐานครบคอร์ส</h3><div class="pr"><s>4,000</s><b>3,400</b><span>บาท</span></div><p class="avg">เฉลี่ย <b>170 บาท/ชม.</b> · ประหยัด 600 บาท</p><ul><li>ครบทั้ง 10 บท ตั้งแต่เสียงถึงคำกริยา</li><li>ฟรีชีทสรุปท้ายบทและแบบทดสอบท้ายคอร์ส</li><li>ปูพื้นก่อนเตรียมสอบ JLPT N5</li></ul><a class="btn o" href="https://www.facebook.com/ctu.phr.theph.banthit/" data-msg="สวัสดีครับครูจตุพร สนใจแพ็ก 20 ชั่วโมง คอร์สเริ่มต้นครบ 10 บท (3,400 บาท) ครับ">เลือกแพ็กนี้</a></div>
+  </div>
+  <div class="extras">
+    <div class="ex reveal"><b class="fr">150<small> บาท/คน/ชม.</small></b><div><h4>มาเรียนคู่กับเพื่อน</h4><p>เรียนพร้อมกัน 2 คน จ่ายคนละ 150 บาทต่อชั่วโมง</p></div></div>
+    <div class="ex reveal"><b class="fr">+1<small> ชม. ฟรี</small></b><div><h4>ชวนเพื่อนมาเรียน</h4><p>เมื่อเพื่อนที่คุณชวนซื้อแพ็กใดก็ได้ รับเรียนฟรีเพิ่ม 1 ชั่วโมง</p></div></div>
+  </div>
+  <div class="calc reveal">
+    <div><h3>คำนวณค่าเรียน</h3><p class="muted">ลากเพื่อเลือกจำนวนชั่วโมง ระบบเลือกราคาที่คุ้มที่สุดให้อัตโนมัติ</p>
+      <label class="lab" for="hrs">จำนวนชั่วโมง <b id="hv">10</b> ชม.</label><input type="range" id="hrs" min="1" max="40" value="10">
+      <div class="seg2" id="ppl" role="group" aria-label="จำนวนผู้เรียน"><button class="on" data-v="1">เรียนคนเดียว</button><button data-v="2">เรียนคู่ 2 คน</button></div></div>
+    <div class="res"><span class="muted" id="rlab">ค่าเรียนทั้งหมด</span><div class="tot fr"><span id="tot">1,800</span><small> บาท</small></div><div id="rsub" class="rsub"></div><div class="save" id="save"></div>
+      <a class="btn g" id="calcbtn" href="https://www.facebook.com/ctu.phr.theph.banthit/" data-msg="">คัดลอกข้อความ แล้วทักครู →</a><small class="muted" id="copied" style="display:block;margin-top:8px;min-height:1.4em"></small></div>
+  </div>
+  <div class="syl reveal"><div><h3>เรียนอะไรใน 20 ชั่วโมง</h3><p class="muted">หลักสูตรเดียวกับคอร์สออนไลน์ กดชื่อบทเพื่อลองดูเนื้อหาจริงได้ก่อนตัดสินใจ</p></div><ol><li><a href="https://jobjatupohn041146-star.github.io/japanese-course/#sounds"><span class="jp">口</span>เสียงและรูปปาก<small>2 ชม.</small></a></li><li><a href="https://jobjatupohn041146-star.github.io/japanese-course/#pitch"><span class="jp">高</span>เสียงสูง–ต่ำ<small>2 ชม.</small></a></li><li><a href="https://jobjatupohn041146-star.github.io/japanese-course/#hiragana"><span class="jp">あ</span>ฮิรางานะ<small>3 ชม.</small></a></li><li><a href="https://jobjatupohn041146-star.github.io/japanese-course/#katakana"><span class="jp">ア</span>คาตาคานะ<small>3 ชม.</small></a></li><li><a href="https://jobjatupohn041146-star.github.io/japanese-course/#greetings"><span class="jp">挨</span>คำทักทาย<small>1 ชม.</small></a></li><li><a href="https://jobjatupohn041146-star.github.io/japanese-course/#intro"><span class="jp">私</span>แนะนำตัว<small>1 ชม.</small></a></li><li><a href="https://jobjatupohn041146-star.github.io/japanese-course/#numbers"><span class="jp">数</span>ตัวเลข<small>1 ชม.</small></a></li><li><a href="https://jobjatupohn041146-star.github.io/japanese-course/#grammar"><span class="jp">文</span>ประโยคพื้นฐาน<small>2 ชม.</small></a></li><li><a href="https://jobjatupohn041146-star.github.io/japanese-course/#verbs"><span class="jp">動</span>คำกริยา ます<small>2 ชม.</small></a></li><li><a href="https://jobjatupohn041146-star.github.io/japanese-course/#quiz"><span class="jp">試</span>ทบทวนและทดสอบ<small>2 ชม.</small></a></li></ol></div>
+  <div class="faq">
+    <details class="reveal"><summary>ไม่เคยเรียนภาษาญี่ปุ่นมาก่อนเลย เรียนได้ไหม</summary><p>ได้ครับ แพ็ก 10 และ 20 ชั่วโมงออกแบบมาสำหรับคนที่เริ่มจากศูนย์ เริ่มจากการออกเสียงและตัวอักษรก่อน</p></details>
+    <details class="reveal"><summary>เรียนที่ไหน เวลาไหนได้บ้าง</summary><p>ทักครูทาง Facebook เพื่อนัดวันเวลาและรูปแบบการเรียนที่สะดวกครับ</p></details>
+    <details class="reveal"><summary>ทดลองเรียนฟรีต้องเตรียมอะไร</summary><p>ไม่ต้องเตรียมอะไรเลยครับ บอกเป้าหมายว่าอยากเรียนไปเพื่ออะไร ครูจะแนะนำแพ็กที่เหมาะให้</p></details>
+  </div>
+</div></section>
+<div class="sticky" id="sticky"><div><b>ทดลองเรียนฟรี 30 นาที</b><span>ต่อไปชั่วโมงละ 200 บาท</span></div><a class="btn g" href="https://www.facebook.com/ctu.phr.theph.banthit/" data-msg="สวัสดีครับครูจตุพร ขอจองทดลองเรียนฟรี 30 นาทีครับ">จองเลย</a></div>
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><div class="logo fr" style="color:#fff;margin-bottom:10px"><img src="icon.svg" alt="" width="40" height="40">Jatupohn sensei</div><p style="margin:0;max-width:42ch">ครูสอนภาษาญี่ปุ่น บัณฑิตภาษาญี่ปุ่น มหาวิทยาลัยทักษิณ · นครศรีธรรมราช</p></div>
+    <div><h4>เมนู</h4><a href="#about">เกี่ยวกับครู</a><a href="#awards">ผลงาน</a><a href="#work">ประสบการณ์</a><a href="#journal">ลองฟังเสียง</a></div>
+    <div><h4>ติดต่อ</h4><a href="https://www.facebook.com/ctu.phr.theph.banthit/">Facebook: จตุพร เทพบัณฑิต</a><a href="https://jobjatupohn041146-star.github.io/japanese-course/">คอร์สภาษาญี่ปุ่นฟรี</a></div>
+  </div>
+  <div class="copy"><span>© 2026 Jatupohn Thepbundit</span><span class="jp">よろしくお願いします</span></div>
+</div></footer>
+<script>
+{
+const W=[['こんにちは','สวัสดี'],['ありがとう','ขอบคุณ'],['先生','ครู'],['がんばって','สู้ ๆ'],['日本語','ภาษาญี่ปุ่น'],['よろしく','ฝากตัวด้วย'],['勉強','เรียน'],['友達','เพื่อน'],['合格','สอบผ่าน']];
+const one=W.map(([j,t])=>`<span>${j}<small>${t}</small></span><em>✦</em>`).join('');const mq=document.getElementById('mq');mq.innerHTML=one+one;
+const pr=document.getElementById('prog');addEventListener('scroll',()=>{const h=document.documentElement;pr.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const s=document.getElementById('strip'),step=()=>s.querySelector('.page').offsetWidth+18;
+document.getElementById('prev').addEventListener('click',()=>s.scrollBy({left:-step(),behavior:'smooth'}));
+document.getElementById('next').addEventListener('click',()=>s.scrollBy({left:step(),behavior:'smooth'}));
+s.tabIndex=0;s.addEventListener('keydown',e=>{if(e.key==='ArrowRight')s.scrollBy({left:step(),behavior:'smooth'});if(e.key==='ArrowLeft')s.scrollBy({left:-step(),behavior:'smooth'})});
+const ring=()=>{const c=document.getElementById('gfg'),L=2*Math.PI*50;c.style.strokeDasharray=(L*3.91/4)+' '+L};
+try{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.classList.contains('t-gpa'))ring();io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}catch(e){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));ring()}
+let V=null;const rank=v=>{const n=v.name;let r=0;if(/premium|enhanced|natural|neural|online/i.test(n))r+=50;if(/google/i.test(n))r+=30;if(/nanami|kyoko|o-ren|otoya|keita|hattori/i.test(n))r+=20;if(/eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i.test(n))r-=40;return r};
+const pick=()=>{try{const vs=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang)).sort((a,b)=>rank(b)-rank(a));V=vs[0]||null;document.getElementById('vnote').textContent=V?'เสียงที่ใช้: '+V.name:''}catch(e){}};
+try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
+document.querySelectorAll('.page .play').forEach(btn=>btn.addEventListener('click',()=>{const pg=btn.closest('.page');try{speechSynthesis.cancel();document.querySelectorAll('.page.live').forEach(p=>p.classList.remove('live'));const u=new SpeechSynthesisUtterance(pg.dataset.say);u.lang='ja-JP';if(V)u.voice=V;u.rate=.85;u.onstart=()=>pg.classList.add('live');u.onend=u.onerror=()=>pg.classList.remove('live');pg.classList.add('live');speechSynthesis.speak(u);setTimeout(()=>pg.classList.remove('live'),6000)}catch(e){}}));
+const fmt=n=>n.toLocaleString('th-TH');let ppl=1;
+const calc=()=>{const h=+document.getElementById('hrs').value;document.getElementById('hv').textContent=h;
+  let rate,label;if(ppl===2){rate=150;label='เรียนคู่ คนละ 150 บาท/ชม.'}else if(h>=20){rate=170;label='ราคาแพ็ก 20 ชม. · เฉลี่ย 170 บาท/ชม.'}else if(h>=10){rate=180;label='ราคาแพ็ก 10 ชม. · เฉลี่ย 180 บาท/ชม.'}else{rate=200;label='ราคารายชั่วโมง 200 บาท/ชม.'}
+  const tot=rate*h*ppl,full=200*h*ppl,sv=full-tot;
+  document.getElementById('rlab').textContent=ppl===2?'ค่าเรียนรวม 2 คน':'ค่าเรียนทั้งหมด';
+  document.getElementById('tot').textContent=fmt(tot);document.getElementById('rsub').textContent=label+(ppl===2?' · รวม '+fmt(tot)+' บาท (คนละ '+fmt(tot/2)+')':'');
+  document.getElementById('save').textContent=sv>0?'ประหยัด '+fmt(sv)+' บาท':(h>=7&&h<10&&ppl===1?'เพิ่มอีก '+(10-h)+' ชม. ได้ราคาแพ็ก 180 บาท/ชม.':'');
+  document.getElementById('calcbtn').dataset.msg='สวัสดีครับครูจตุพร สนใจเรียน '+h+' ชั่วโมง'+(ppl===2?' แบบเรียนคู่ 2 คน':'')+' ค่าเรียนประมาณ '+fmt(tot)+' บาทครับ'};
+document.getElementById('hrs').addEventListener('input',calc);
+document.getElementById('ppl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ppl=+b.dataset.v;document.querySelectorAll('#ppl button').forEach(x=>x.classList.toggle('on',x===b));calc()});calc();
+document.querySelectorAll('[data-msg]').forEach(a=>a.addEventListener('click',()=>{const m=a.dataset.msg;if(!m)return;try{navigator.clipboard.writeText(m).then(()=>{const c=document.getElementById('copied');if(c)c.textContent='คัดลอกข้อความแล้ว วางในแชต Facebook ได้เลย'}).catch(()=>{})}catch(e){}}));
+const st=document.getElementById('sticky'),pe=document.getElementById('price');addEventListener('scroll',()=>{const r=pe.getBoundingClientRect();st.classList.toggle('show',scrollY>500&&(r.top>innerHeight||r.bottom<0))},{passive:true});
+}
+</script>
+</body>
+</html>

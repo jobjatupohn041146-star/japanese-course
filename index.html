@@ -14,8 +14,8 @@
    COLOUR and TYPE: indigo ai-iro dominant, pale sakura support, vermilion accent (high pitch = vermilion, low = indigo); Zen Maru Gothic + IBM Plex Sans Thai
    LAYOUT: slim top bar, sticky lesson sidebar on desktop / tab row on phone, one lesson at a time up to 1180px */
 :root{color-scheme:light dark;
---bg:light-dark(#fbfaf8,#10131f);--card:light-dark(#ffffff,#181d2d);--soft:light-dark(#fbeef0,#22283c);--ink:light-dark(#1b1e2b,#eef0f7);--mute:light-dark(#646a7d,#a5abc0);--line:light-dark(#e7e4ea,#2c3350);
---ai:light-dark(#23366b,#8fa6ea);--aiBg:#1f2f5e;--red:light-dark(#d9412f,#ff7563);--redSoft:light-dark(#fde3df,#3a2228);--ok:light-dark(#1d7a4f,#5fd39a);
+--bg:light-dark(#fbfaf8,#10131f);--card:light-dark(#ffffff,#181d2d);--soft:light-dark(#fff0f3,#22283c);--ink:light-dark(#1b1e2b,#eef0f7);--mute:light-dark(#646a7d,#a5abc0);--line:light-dark(#e7e4ea,#2c3350);
+--ai:light-dark(#23366b,#8fa6ea);--aiBg:#1f2f5e;--red:light-dark(#f04e5e,#ff7a86);--redSoft:light-dark(#ffe3ea,#3a2230);--ok:light-dark(#1d7a4f,#5fd39a);
 --skin:light-dark(#f8e1d2,#3b2f30);--lip:light-dark(#d9786f,#c0675f);--mouth:light-dark(#5a1f26,#2a0c10);
 --shadow:light-dark(0 1px 2px #23366b14,0 1px 2px #0006),light-dark(0 8px 24px -12px #23366b33,0 8px 24px -12px #0008)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -187,6 +187,11 @@ input[type=number]{width:180px}
 @keyframes eqa{0%,100%{height:5px}50%{height:24px}}
 .speaking{position:relative}.speaking .pl,.pl.speaking,.cell.speaking,.chip.speaking .pl{box-shadow:0 0 0 0 #d9412f88;animation:pulse 1s ease-out infinite}
 @keyframes pulse{to{box-shadow:0 0 0 14px #d9412f00}}
+.promo{display:flex;gap:16px;align-items:center;text-decoration:none;margin:22px 0 4px;padding:14px 18px 14px 14px;border-radius:22px;background:linear-gradient(120deg,#ffe3ea,#fff4e6 60%,#e6ecff);color:#1c2452;box-shadow:var(--shadow);transition:transform .15s}
+.promo:hover{transform:translateY(-2px)}.promo img{width:60px;height:75px;object-fit:cover;border-radius:14px;flex:none;border:3px solid #fff}
+.promo b{display:block;font-size:17px}.promo span{font-size:14px;color:#5f6690;display:block}.promo .go{margin-left:auto;white-space:nowrap;background:#f04e5e;color:#fff;padding:8px 16px;border-radius:99px;font-weight:600;font-size:14px}
+.nudge{margin-left:auto;font-size:14px;color:var(--mute);text-decoration:none;border-bottom:1px dashed var(--line)}.nudge:hover{color:var(--red)}
+@media(max-width:600px){.promo{flex-wrap:wrap}.promo .go{margin-left:0}.nudge{margin-left:0}}
 @media(max-width:900px){.shell{grid-template-columns:1fr}nav{position:static;flex-direction:row;overflow-x:auto;padding:12px 0 0;max-height:none;margin:0 calc(-1*max(3vw,16px));padding-inline:max(3vw,16px)}nav a{flex:none}nav a .ck{display:none}.kwrap{grid-template-columns:1fr}.teacher{top:6px;z-index:5;order:-1}.teacher .big{gap:10px}.teacher .bk{font-size:46px}.teacher .mw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;align-items:center}.teacher .mw .lab{display:none}}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero svg{min-height:200px;max-height:240px}.mouths{grid-template-columns:repeat(3,minmax(0,1fr))}.ph{grid-template-columns:46px minmax(0,1fr)}.ph .pv{grid-row:auto;grid-column:2}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(7em + 14px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.mouths{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -457,6 +462,7 @@ function home(){const next=L.find(l=>!done.has(l.id))||L[0];
 <p>10 บทเรียน ตั้งแต่ออกเสียงสระ ตัวอักษร ไปจนพูดประโยคง่าย ๆ ได้ ทุกคำกดฟังได้ ปรับความเร็วเสียงที่แถบด้านบน</p>
 <div class="row"><a class="btn main" href="#${next.id}">${done.size?'เรียนต่อ: ':'เริ่มบทที่ 1: '}${next.title} →</a><button class="btn" data-say="にほんご、がんばりましょう" style="background:#ffffff1a;border-color:#ffffff40;color:#fff">ฟัง "สู้ ๆ นะ"</button></div></div>${heroArt()}</div>
 <div class="cards">${L.map((l,i)=>`<a class="card ${done.has(l.id)?'done':''}" href="#${l.id}"><div class="gl jp">${l.g}</div><div class="n">บทที่ ${i+1}</div><b>${l.title}</b><span>${l.sub}</span></a>`).join('')}</div>
+<a class="promo" href="teacher/#price"><img src="teacher/profile-hero.jpg" alt="" width="72" height="90"><div><b>อยากให้ครูช่วยแก้สำเนียงแบบตัวต่อตัว?</b><span>ทดลองเรียนกับครูจตุพรฟรี 30 นาที · ต่อไปชั่วโมงละ 200 บาท · แพ็ก 20 ชม. ครบทั้ง 10 บทนี้ เฉลี่ยเหลือ 170 บาท</span></div><span class="go">ดูโปร →</span></a>
 <h3>แผนการเรียน 4 สัปดาห์ (วันละ 20–30 นาที)</h3>
 <table class="stack"><thead><tr><th>สัปดาห์</th><th>บทเรียน</th><th>เป้าหมาย</th></tr></thead><tbody>
 <tr><td><b>1</b></td><td>บทที่ 1–3</td><td>ออกเสียงถูก เข้าใจสูง–ต่ำ อ่านฮิรางานะครบ 46 ตัว</td></tr>
@@ -477,7 +483,7 @@ function show(){
   if(!l){view.innerHTML=home();window.scrollTo(0,0);return}
   const i=L.indexOf(l),nx=L[i+1];
   view.innerHTML=`<div class="kick"><span class="jp">${l.g}</span> บทที่ ${i+1} จาก ${L.length}</div><h2>${l.title}</h2><p class="goal">${l.goal}</p>${l.body()}
-<div class="finish"><button class="btn ${done.has(l.id)?'':'main'}" id="markdone">${done.has(l.id)?'✓ เรียนบทนี้แล้ว (กดเพื่อยกเลิก)':'เรียนบทนี้จบแล้ว'}</button>${nx?`<a class="btn" href="#${nx.id}">บทถัดไป: ${nx.title} →</a>`:''}</div>`;
+<div class="finish"><button class="btn ${done.has(l.id)?'':'main'}" id="markdone">${done.has(l.id)?'✓ เรียนบทนี้แล้ว (กดเพื่อยกเลิก)':'เรียนบทนี้จบแล้ว'}</button>${nx?`<a class="btn" href="#${nx.id}">บทถัดไป: ${nx.title} →</a>`:''}<a class="nudge" href="teacher/#price">ติดตรงไหน ให้ครูช่วยตัวต่อตัว ทดลองฟรี 30 นาที →</a></div>`;
   window.scrollTo(0,0);
   if(id==='numbers')initNum();if(id==='verbs')initVerb();if(id==='quiz')initQuiz();
 }

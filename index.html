@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>คอร์สภาษาญี่ปุ่นเริ่มต้น</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#1f2f5e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -27,7 +28,7 @@ a{color:inherit}
 .bar::after{content:"";position:absolute;inset:0;opacity:.09;background:radial-gradient(circle at 50% 100%,transparent 9px,#fff 10px,transparent 11px,transparent 15px,#fff 16px,transparent 17px) 0 0/36px 18px;pointer-events:none}
 .barin{max-width:1180px;margin:auto;padding:14px max(3vw,16px);display:flex;gap:10px 22px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:relative;z-index:1}
 .brand{display:flex;gap:12px;align-items:center;text-decoration:none;font-weight:700;font-size:18px}
-.seal{width:40px;height:40px;border-radius:12px;background:#d9412f;display:grid;place-items:center;font-size:22px;color:#fff;box-shadow:inset 0 -3px 0 #0002}
+.seal{width:40px;height:40px;border-radius:11px;box-shadow:0 4px 12px -4px #000a}
 .tools{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14px;color:#ffffffd9}
 .tools label{display:flex;gap:8px;align-items:center}
 input[type=range]{accent-color:#ff9a8c;width:110px}
@@ -175,6 +176,17 @@ input[type=number]{width:180px}
 .type button{border:0;background:var(--bg);border-radius:14px;padding:8px 10px;cursor:pointer;display:flex;gap:10px;align-items:center;text-align:left;min-height:44px}
 .type button:hover{outline:2px solid var(--red)}
 .type button span{font-size:13px;color:var(--mute)}
+.player{position:fixed;left:50%;bottom:18px;z-index:50;display:flex;align-items:center;gap:12px;background:#141a2e;color:#fff;border-radius:99px;padding:8px 10px 8px 18px;box-shadow:0 20px 40px -12px #000c;transform:translate(-50%,140%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);max-width:calc(100vw - 24px)}
+.player.show{transform:translate(-50%,0)}
+.player .pt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.player .pt b{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}.player .pt small{font-size:12px;color:#ffffffaa}
+.player button{width:42px;height:42px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;cursor:pointer;font-size:14px;flex:none}
+.player button:hover{background:#ffffff38}
+.eqs{display:flex;gap:3px;align-items:center;height:26px}.eqs i{width:4px;height:6px;border-radius:2px;background:#ff9a8c}
+.player.on .eqs i{animation:eqa .7s ease-in-out infinite}.player.on .eqs i:nth-child(2){animation-delay:.1s}.player.on .eqs i:nth-child(3){animation-delay:.25s}.player.on .eqs i:nth-child(4){animation-delay:.4s}.player.on .eqs i:nth-child(5){animation-delay:.55s}
+@keyframes eqa{0%,100%{height:5px}50%{height:24px}}
+.speaking{position:relative}.speaking .pl,.pl.speaking,.cell.speaking,.chip.speaking .pl{box-shadow:0 0 0 0 #d9412f88;animation:pulse 1s ease-out infinite}
+@keyframes pulse{to{box-shadow:0 0 0 14px #d9412f00}}
 @media(max-width:900px){.shell{grid-template-columns:1fr}nav{position:static;flex-direction:row;overflow-x:auto;padding:12px 0 0;max-height:none;margin:0 calc(-1*max(3vw,16px));padding-inline:max(3vw,16px)}nav a{flex:none}nav a .ck{display:none}.kwrap{grid-template-columns:1fr}.teacher{top:6px;z-index:5;order:-1}.teacher .big{gap:10px}.teacher .bk{font-size:46px}.teacher .mw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;align-items:center}.teacher .mw .lab{display:none}}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero svg{min-height:200px;max-height:240px}.mouths{grid-template-columns:repeat(3,minmax(0,1fr))}.ph{grid-template-columns:46px minmax(0,1fr)}.ph .pv{grid-row:auto;grid-column:2}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(7em + 14px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.mouths{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -184,12 +196,14 @@ input[type=number]{width:180px}
 </head>
 <body>
 <div class="bar"><div class="barin">
-  <a class="brand" href="#home"><span class="seal jp">日</span>ภาษาญี่ปุ่นเริ่มต้น</a>
+  <a class="brand" href="#home"><img class="seal" src="icon.svg" alt="" width="40" height="40">ภาษาญี่ปุ่นเริ่มต้น</a>
   <div class="tools">
+    <label>เสียง <select id="voice" aria-label="เลือกเสียงภาษาญี่ปุ่น" style="font:inherit;font-size:14px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff1a;color:#fff;padding:6px 8px;max-width:170px"></select></label>
     <label>ความเร็วเสียง <input type="range" id="rate" min="0.5" max="1.1" step="0.1" value="0.8"></label>
     <label>เรียนแล้ว <span class="prog"><i id="progbar" style="width:0"></i></span> <span id="progtxt">0/10</span></label>
   </div>
 </div></div>
+<div class="player" id="player" aria-live="polite"><span class="eqs"><i></i><i></i><i></i><i></i><i></i></span><div class="pt"><b class="jp" id="ptext"></b><small id="pvoice"></small></div><button id="pslow" title="ฟังช้า">ช้า</button><button id="pagain" title="ฟังอีกครั้ง">↻</button></div>
 <div class="shell">
   <nav id="nav"></nav>
   <main>
@@ -203,10 +217,25 @@ const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- speech ---------- */
-let jaVoice=null;
-const pickVoice=()=>{try{const v=speechSynthesis.getVoices();jaVoice=v.find(x=>/^ja/i.test(x.lang))||null;document.getElementById('warn').classList.toggle('show',v.length>0&&!jaVoice)}catch(e){}};
+let jaVoice=null,lastT='',lastEl=null;
+const vrank=v=>{const n=v.name;let r=0;if(/premium|enhanced|natural|neural|online/i.test(n))r+=50;if(/google/i.test(n))r+=30;if(/nanami|kyoko|o-ren|otoya|keita|hattori|ayumi|haruka|ichiro/i.test(n))r+=20;if(/eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i.test(n))r-=40;return r};
+const pickVoice=()=>{try{const vs=speechSynthesis.getVoices().filter(x=>/^ja/i.test(x.lang)).sort((a,b)=>vrank(b)-vrank(a));const sel=document.getElementById('voice');
+  let saved=null;try{saved=localStorage.getItem('jpc-voice')}catch(e){}
+  jaVoice=vs.find(v=>v.name===saved)||vs[0]||null;
+  sel.innerHTML=vs.length?vs.map(v=>`<option${v===jaVoice?' selected':''}>${esc(v.name)}</option>`).join(''):'<option>ไม่มีเสียงญี่ปุ่น</option>';
+  document.getElementById('warn').classList.toggle('show',speechSynthesis.getVoices().length>0&&!vs.length)}catch(e){}};
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){document.getElementById('warn').classList.add('show')}
-const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=+document.getElementById('rate').value;speechSynthesis.speak(u)}catch(e){document.getElementById('warn').classList.add('show')}};
+document.getElementById('voice').addEventListener('change',e=>{try{jaVoice=speechSynthesis.getVoices().find(v=>v.name===e.target.value)||jaVoice;localStorage.setItem('jpc-voice',jaVoice.name)}catch(x){};if(lastT)say(lastT)});
+let hideT=0;
+const say=(t,el,slow)=>{const P=document.getElementById('player');lastT=t;if(el)lastEl=el;
+  try{speechSynthesis.cancel();document.querySelectorAll('.speaking').forEach(x=>x.classList.remove('speaking'));
+    const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=+document.getElementById('rate').value*(slow?0.65:1);u.pitch=1.05;
+    document.getElementById('ptext').textContent=t;document.getElementById('pvoice').textContent=(jaVoice?jaVoice.name:'เสียงของเครื่อง')+(slow?' · ช้า':'');
+    clearTimeout(hideT);P.classList.add('show','on');if(el)el.classList.add('speaking');
+    const done=()=>{P.classList.remove('on');if(el)el.classList.remove('speaking');clearTimeout(hideT);hideT=setTimeout(()=>P.classList.remove('show'),3500)};
+    u.onend=done;u.onerror=done;speechSynthesis.speak(u);setTimeout(()=>{if(!speechSynthesis.speaking)done()},8000)}catch(e){document.getElementById('warn').classList.add('show')}};
+document.getElementById('pslow').addEventListener('click',()=>lastT&&say(lastT,lastEl,true));
+document.getElementById('pagain').addEventListener('click',()=>lastT&&say(lastT,lastEl));
 
 /* ---------- kana data ---------- */
 const parse=rows=>rows.map(r=>r.split('|').map(c=>c==='-'?null:(([k,r,t])=>({k,r,t}))(c.split(' '))));
@@ -501,7 +530,7 @@ function initQuiz(){const seg=(id,key)=>document.getElementById(id).addEventList
 const SETS={b:BASIC,d:DAKU,y:YOON};
 document.addEventListener('click',e=>{
   const s=e.target.closest('[data-say]');
-  if(s){say(s.dataset.say);
+  if(s){say(s.dataset.say,s);
     if(s.classList.contains('cell')){document.querySelectorAll('.cell.sel').forEach(c=>c.classList.remove('sel'));s.classList.add('sel');const x=SETS[s.dataset.set].flat()[+s.dataset.i];const t=document.getElementById('teacher');if(t&&x)t.innerHTML=teacherHTML(x,kanaCv)}
     if(s.hasAttribute('data-mouth')){document.querySelectorAll('.mcard').forEach(m=>m.classList.toggle('on',m===s));s.classList.remove('talk');void s.offsetWidth;s.classList.add('talk')}
     const tw=s.closest('.teacher');if(tw){const m=tw.querySelector('.talk');if(m){m.classList.remove('talk');void m.offsetWidth;m.classList.add('talk')}}}
